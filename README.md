@@ -1,75 +1,81 @@
 # TAPE
 
-Records what your browser plays — nothing else — and saves it as WAV or MP3.
-Other apps (Spotify, games, Teams, system sounds) never end up in the file.
-Includes a slice editor: cut a recording (or any WAV/MP3) into named parts, each saved as its own file.
+A Windows desktop app that records only what your browser plays and saves it as WAV or MP3, with a slice editor for cutting a recording into named parts. Other apps (music players, games, calls, system sounds) never end up in the file.
 
-Windows 10 (2004) or newer / Windows 11. Version 1.0.0.
+## What it does
 
-## Run
-Double-click **TAPE** in `Desktop\MY AI APPS` (or `Start TAPE.vbs` in this folder).
-No console window. TAPE rewrites both `TAPE.lnk` shortcuts on every launch, so they always point at
-this folder and show the current icon.
+- Records the audio of the selected browser using per-process loopback capture. The browser list shows each running browser with a Playing or Silent pill, and TAPE follows the one that is playing.
+- Saves WAV (16 or 24 bit) or MP3 (128 to 320 kbps, encoded when you press Stop). Silent stretches are kept, so a 10 minute recording is 10 minutes long.
+- Slice editor: open a recording or import any WAV or MP3, drag on the waveform or press Suggest to split on silence, preview, rename and export each slice as its own file. The original is never changed.
+- Effects bar and a robot voice modulator in the slice editor (plan amendments A3 and A4, development in progress, see `STATE.md`).
+- Settings for save folder, file name pattern, themes, icon, bitrate, sample rate and more, with profile import and export.
 
-- **Record / Stop** — Space or R. The browser list shows every running browser with a *Playing* / *Silent* pill;
-  TAPE follows the one that's playing until you pick one yourself.
-- **WAV / MP3** — M. MP3 is encoded when you press Stop (progress shown; Cancel keeps the WAV).
-- **Edit** — Ctrl+E or the scissors button opens the slice editor.
-- **?** shows every shortcut, in both windows.
+## Tech stack
 
-Files go to `Desktop\sounds` as `TAPE_2026-11-18_1455.wav` (`-02`, `-03`… if the name is taken).
-Silent stretches are kept, so a 10-minute recording is 10 minutes long.
+- Electron 38 for the interface (plain JavaScript, Inter and JetBrains Mono fonts).
+- A C# helper on .NET 10, `tape-capture.exe`, using WASAPI process loopback and Media Foundation for MP3.
+- DSP modules in `app/src/shared` for the voice effects. Proof and acceptance scripts in `tools/`.
 
-### Slice editor
-1. Open a TAPE recording from the list, use **Import WAV or MP3…**, or drop a file onto the window.
-2. Drag on the waveform to make a slice, or press **Suggest** to split on silence (threshold and gap are adjustable).
-3. Click a slice to hear it (click again to stop). F2 renames, Del deletes, Ctrl+Z undoes.
-4. **Export** — choose WAV or MP3. Slices save next to the original:
-   `TAPE_2026-11-18_1455_SLICE_01_intro.wav`. The original is never changed.
+## Requirements
 
-## Install (new PC)
-Needs **Node.js LTS** (for `npm`) and the **.NET 10 SDK** (for the audio helper).
-1. `tools\setup-app.cmd` — installs the interface (Electron + fonts). Works around Electron's broken unzip on this PC.
-2. `tools\build.cmd` — builds `build\tape-capture.exe`. Result line `EXIT capture=0 probe=0` in `proof\build.log`.
-3. Double-click `Start TAPE.vbs` once — that writes the shortcuts.
+- Windows 10 version 2004 or newer, or Windows 11.
+- Node.js LTS (for npm) and the .NET 10 SDK to build the audio helper.
+- Chrome was the only browser proven. Edge, Firefox, Brave, Opera and Vivaldi are listed but untested.
+- MP3 needs Windows' Media Foundation encoder, which is missing on Windows N editions unless the Media Feature Pack is installed.
 
-## Configure
-Everything is in **Settings** (Ctrl+,). Changes apply immediately and are saved to
-`%LOCALAPPDATA%\TAPE\settings.json`. Import / export profiles and reset per row, per section, or all.
+## Setup and install
 
-| Section | Settings |
-|---|---|
-| General | Save folder · file name pattern (`{date}` `{time}`) · show file in Explorer after saving |
-| Recording | Default browser · start format (last used / WAV / MP3) · MP3 bitrate 128–320 kbps · sample rate 44.1/48 kHz · WAV bit depth 16/24 |
-| Appearance | Theme Graphite / Paper / Kammer · accent · text size · custom app icon (.ico/.png/.svg, stored by copy) |
-| Behavior | Keep on top · ask before closing while recording |
-| Editor | Edge fades (removes clicks at cut points) · click a slice to preview · Suggest default threshold (−70…−30 dB) and gap (0.2–5 s) |
-| Logging | Log level · Open Logs Folder · Copy Diagnostics |
+1. `tools\setup-app.cmd` installs the interface (Electron and fonts).
+2. `tools\build.cmd` builds `build\tape-capture.exe`. Success shows `EXIT capture=0 probe=0` in `proof\build.log`.
+3. Double-click `Start TAPE.vbs` once. It writes the `TAPE.lnk` shortcuts.
 
-## Troubleshoot
-| Symptom | Cause | Fix |
-|---|---|---|
-| File is silent | Chrome runs 2+ root processes and the silent one was picked | Pick the browser with the **Playing** pill, then Record |
-| Recording is quiet | TAPE records exactly what the browser outputs | Raise the video's volume, or Chrome in the Windows Volume Mixer |
-| "TAPE isn't set up on this PC yet" | Electron not installed | Run `tools\setup-app.cmd` |
-| "TAPE's audio helper hasn't been built yet" | `build\tape-capture.exe` missing | Run `tools\build.cmd` |
-| "…won't let TAPE write there" / "can't find that folder" | Save folder is protected, gone, or on a missing drive | Settings ▸ General ▸ Save folder. The failed recording waits — **Choose folder** saves it |
-| "Windows' MP3 encoder isn't available" | Windows N edition without Media Foundation | Record as WAV, or install the Media Feature Pack |
-| "Recording one app's audio needs Windows 10 (2004)…" | Older Windows | Update Windows |
-| Build fails: file in use | An old TAPE is still running and holds the helper | `tools\close-tape.ps1` (the test scripts do this for you) |
-| Shortcut shows a blank icon | Custom icon file was deleted | Open TAPE once — it falls back to the bundled icon and rewrites the shortcut |
+TAPE is not packaged as an installer. It runs from `app\node_modules\electron`.
 
-## Logs
-`%LOCALAPPDATA%\TAPE\logs\` — `app.log` (interface) and `capture.log` (audio helper), 5 MB × 5 rotation.
-Line format: `time | LEVEL | module.function:LINE | session | message`. Each launch has its own session id.
-**Copy Diagnostics** (Settings ▸ Logging, or on any error) copies the last 200 lines + version + settings.
+## Usage
 
-## Tests (proof scripts)
-| Script | Proves |
-|---|---|
-| `tools\m6-run.cmd` | Everything below + launch from the MY AI APPS shortcut twice, clean quit, no leftover processes |
-| `tools\m4-accept.cmd` | Recorder: splash, keyboard, every setting, persistence, custom icon + fallback, real error, layout/resize |
-| `tools\m5-run.cmd` | Slice editor: exact slice lengths, WAV + MP3, names, original untouched, UI acceptance |
-| `tools\m4-proof.cmd` / `m3-run.cmd` | Capture engine: Chrome only (test tone from another app never leaks), length = wall clock |
+- Start: double-click `Start TAPE.vbs` (no console window), or `npm start` inside `app/` with `npm run debug` for debug mode.
+- Record or stop: Space or R. WAV or MP3: M. Slice editor: Ctrl+E. Settings: Ctrl+,. `?` shows all shortcuts.
+- Recordings go to a `sounds` folder on the Desktop by default, named like `TAPE_2026-11-18_1455.wav` (`-02`, `-03` if the name is taken).
+- Slices are saved next to the original, for example `TAPE_2026-11-18_1455_SLICE_01_intro.wav`.
+- Proof scripts (results go to `proof\`): `tools\m6-run.cmd` (full run with launch and clean quit), `tools\m4-accept.cmd` (recorder), `tools\m5-run.cmd` (slice editor), `tools\m3-run.cmd` (capture engine, nothing but the browser leaks in), `tools\m13-run.cmd` and `tools\m14-run.cmd` (voice effects).
 
-Results land in `proof\`. More: `ARCHITECTURE.md`, `KNOWN_ISSUES.md`, `CHANGELOG.md`, `docs\PROTOCOL.md`.
+## Configuration
+
+Settings are saved to `%LOCALAPPDATA%\TAPE\settings.json`, with reset per row, per section or all.
+
+- General: save folder, file name pattern (`{date}`, `{time}`), show file after saving.
+- Recording: default browser, start format, MP3 bitrate, sample rate (44.1 or 48 kHz), WAV bit depth.
+- Appearance: theme (Graphite, Paper, Kammer), accent, text size, custom icon.
+- Behavior: keep on top, confirm before closing while recording.
+- Editor: edge fades, click to preview, Suggest threshold (-70 to -30 dB) and gap (0.2 to 5 s).
+- Logging: level, open logs folder, copy diagnostics.
+
+No environment variables or API keys. Logs are in `%LOCALAPPDATA%\TAPE\logs\` (`app.log` and `capture.log`, 5 MB x 5).
+
+## Project structure
+
+```
+tape/
+  app/          Electron app (src/main, preload, renderer, shared DSP)
+  src/          C# projects: Tape.Capture (helper), Tape.Probe (test harness)
+  tools/        setup, build and proof scripts
+  docs/         architecture notes and helper protocol
+  design/, proof/
+  Start TAPE.vbs
+  PLAN.md, ARCHITECTURE.md, STATE.md, CHANGELOG.md, KNOWN_ISSUES.md
+```
+
+## Troubleshooting
+
+- File is silent: Chrome runs several processes. Pick the browser entry with the Playing pill, then record.
+- "TAPE isn't set up on this PC yet": run `tools\setup-app.cmd`. "Audio helper hasn't been built yet": run `tools\build.cmd`.
+- Build fails with a file in use: an old TAPE is still running. Run `tools\close-tape.ps1`.
+- Recording is quiet: TAPE records exactly what the browser outputs, so raise the page or browser volume.
+
+## Status and notes
+
+Personal project. This repository is private.
+
+- Version 1.0.0 shipped on 2026-11-18. Later voice effects work (M13 and M14) is newer than the version in `package.json`, and `STATE.md` says M14 step 2 was verified in a VM but not yet run on Windows.
+- Browser audio only. There is no system-wide or microphone recording.
+- `tools/` contains a few stray `.fuse_hidden*` files that can be deleted.

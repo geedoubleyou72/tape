@@ -60,3 +60,5 @@ build/
 TestResults/
 *.pdb
 *.dll
+
+.fuse_hidden*

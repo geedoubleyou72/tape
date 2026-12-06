@@ -1,0 +1,62 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+credentials*.json
+token*.json
+*secret*.json
+# logs / temp / OS
+*.log
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
+.vs/
+.idea/
+# archives / installers / binaries
+*.exe
+*.msi
+*.zip
+*.7z
+*.rar
+*.tgz
+*.tar
+*.gz
+# model weights / large media
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.f32
+# node
+node_modules/
+dist/
+build/
+out/
+.next/
+.cache/
+# .NET
+bin/
+obj/
+dist/
+build/
+TestResults/
+*.pdb
+*.dll

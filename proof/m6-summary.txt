@@ -1,0 +1,5 @@
+TAPE M6 summary - Wed 11/18/2026 16:29:34.61
+m6-ship  RESULT: PASS (21/21 pass)
+m4-accept  RESULT: FAIL
+m5-proof  RESULT: PASS (16/16 pass)
+m5-accept  RESULT: PASS (26/26 pass)

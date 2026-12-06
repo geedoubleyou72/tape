@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>TAPE</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="graphite" data-accent="amber">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4.6v3.6M18.4 15.7l-3.1-1.8M5.6 15.7l3.1-1.8"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+    <symbol id="i-kbd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+  </defs>
+</svg>
+
+<div class="win" id="win" role="application" aria-label="TAPE">
+  <!-- Titlebar (native caption buttons are drawn by Windows in the reserved gap) -->
+  <div class="titlebar">
+    <svg class="mark" aria-hidden="true"><use href="#i-reel"/></svg>
+    <span class="name">TAPE</span>
+    <div class="drag"></div>
+    <button class="tb-btn" id="btnEdit" title="Edit recordings (Ctrl+E)" aria-label="Edit recordings"><svg width="16" height="16"><use href="#i-scissors"/></svg></button>
+    <button class="tb-btn" id="btnKeys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg width="16" height="16"><use href="#i-kbd"/></svg></button>
+    <button class="tb-btn" id="btnSettings" title="Settings (Ctrl+,)" aria-label="Settings"><svg width="16" height="16"><use href="#i-sliders"/></svg></button>
+    <div class="overlay-gap"></div>
+  </div>
+
+  <!-- Source row -->
+  <div class="source">
+    <button class="select-btn" id="srcBtn" aria-haspopup="listbox" aria-expanded="false" title="Browser to record (B)">
+      <svg class="ico"><use href="#i-globe"/></svg>
+      <span class="lbl" id="srcName">No browser</span>
+      <span class="status-pill none" id="srcStatus"><i></i><span>Not running</span></span>
+      <svg class="chev"><use href="#i-chev"/></svg>
+    </button>
+    <div class="spacer"></div>
+    <div class="seg" role="radiogroup" aria-label="Format (M)" id="fmtSeg">
+      <span class="thumb" id="fmtThumb"></span>
+      <button role="radio" aria-checked="true" data-fmt="wav" title="WAV (M)">WAV</button>
+      <button role="radio" aria-checked="false" data-fmt="mp3" title="MP3 (M)">MP3</button>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <div class="canvas-wrap" id="canvasWrap">
+    <div class="canvas-label" id="canvasLabel">LISTENING · NOT RECORDING</div>
+    <canvas id="wave"></canvas>
+    <div class="meters" aria-label="Level meters"><div class="meter"><div class="fill" id="mL"></div><div class="peak" id="pL"></div></div><div class="meter"><div class="fill" id="mR"></div><div class="peak" id="pR"></div></div></div>
+
+    <div class="overlay" id="ovEmpty">
+      <svg class="big-ico"><use href="#i-globe"/></svg>
+      <h3>No browser is open</h3>
+      <p>Open <span id="emptyName">Chrome</span> and play something. TAPE records only what the browser plays — nothing else on your PC.</p>
+      <div class="actions"><button class="btn primary" id="openBrowser">Open Chrome</button></div>
+    </div>
+
+    <div class="overlay" id="ovEncode">
+      <h3>Encoding MP3</h3>
+      <p id="encName"></p>
+      <div class="progress"><i id="encBar"></i></div>
+      <div class="prog-meta" id="encMeta">0:00 of 0:00 · 0%</div>
+      <div class="actions"><button class="btn ghost" id="encCancel">Cancel — keep the WAV instead</button></div>
+    </div>
+
+    <div class="overlay error" id="ovErrClosed" role="alert">
+      <div class="head"><svg class="big-ico warn"><use href="#i-alert"/></svg>
+        <div><h3 id="closedTitle">The browser closed while recording</h3>
+        <p id="closedBody"></p></div></div>
+      <div class="actions"><button class="btn primary" id="closedReveal">Show in folder</button><button class="btn ghost" data-details="dClosed">Show details</button><button class="btn ghost" data-dismiss>Done</button></div>
+      <div class="details" id="dClosed"></div>
+    </div>
+
+    <div class="overlay error" id="ovErrFolder" role="alert">
+      <div class="head"><svg class="big-ico warn"><use href="#i-alert"/></svg>
+        <div><h3 id="folderTitle">Can't save there</h3>
+        <p id="folderBody"></p></div></div>
+      <div class="actions"><button class="btn primary" id="chooseFolder">Choose folder…</button><button class="btn" id="retrySave">Try again</button><button class="btn ghost" data-details="dFolder">Show details</button></div>
+      <div class="details" id="dFolder"></div>
+    </div>
+
+    <div class="overlay error" id="ovErrGeneric" role="alert">
+      <div class="head"><svg class="big-ico warn"><use href="#i-alert"/></svg>
+        <div><h3 id="genTitle">Something went wrong</h3>
+        <p id="genBody"></p></div></div>
+      <div class="actions"><button class="btn primary" data-dismiss>OK</button><button class="btn ghost" data-details="dGeneric">Show details</button></div>
+      <div class="details" id="dGeneric"></div>
+    </div>
+  </div>
+
+  <!-- Transport -->
+  <div class="transport">
+    <button class="rec-btn" id="recBtn" aria-label="Record (Space)" title="Record (Space)" disabled><span class="core"></span></button>
+    <div class="timer-block">
+      <div class="timer idle" id="timer">00:00:00</div>
+      <div class="spec" id="spec"></div>
+    </div>
+    <div class="dest">
+      <span class="path" id="destPath"></span>
+      <button class="tb-btn" id="openFolder" title="Open output folder (Ctrl+O)" aria-label="Open output folder"><svg width="16" height="16"><use href="#i-folder"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer" id="footer"></div>
+
+  <!-- Browser popover -->
+  <div class="popover" id="srcPop" role="listbox" aria-label="Browser to record">
+    <div id="srcOpts"></div>
+    <div class="foot">Only browsers that are running are listed. Close one and it drops off.</div>
+  </div>
+
+  <div class="toast" id="toast" role="status"><svg><use href="#i-check"/></svg><span id="toastText">Saved</span></div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- Settings -->
+  <section class="sheet" id="settings" aria-label="Settings" aria-modal="true" role="dialog">
+    <div class="sheet-head"><h2>Settings</h2><span class="push"></span><button class="tb-btn" data-close aria-label="Close settings (Esc)" title="Close (Esc)"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="group-h">General<button class="link" data-reset-section="general">Reset section</button></div>
+      <div class="group">
+        <div class="row" data-key="general.folder"><div class="txt"><div class="t">Save recordings to</div><div class="d mono" id="setPath"></div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="btn" id="changeFolder">Change…</button></div>
+        <div class="row" data-key="general.namePattern"><div class="txt"><div class="t">File name</div><div class="d">Date and time fill in when you press Record. Preview: <span class="mono" id="namePrev" style="font-family:var(--font-mono)"></span></div><div class="field-err">Use letters, numbers, spaces, dashes, dots, underscores and {date} {time} — up to 80 characters, not ending in a dot or space. Windows won't allow \ / : * ? " &lt; &gt; |</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><input class="ctl-text" id="nameInput" aria-label="File name pattern" spellcheck="false"></div>
+        <div class="row" data-key="general.revealAfterSave"><div class="txt"><div class="t">Show the file after saving</div><div class="d">Opens the folder with the new recording selected.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="false" aria-label="Show the file after saving"></button></div>
+      </div>
+
+      <div class="group-h">Recording<button class="link" data-reset-section="recording">Reset section</button></div>
+      <div class="group">
+        <div class="row" data-key="recording.defaultBrowser"><div class="txt"><div class="t">Browser to record</div><div class="d">Picked when TAPE opens, if it's running. Switch any time from the main window.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Browser to record"><option value="Chrome">Google Chrome</option><option value="Edge">Microsoft Edge</option><option value="Firefox">Firefox</option><option value="Brave">Brave</option><option value="Opera">Opera</option><option value="Vivaldi">Vivaldi</option></select></div>
+        <div class="row" data-key="recording.startFormat"><div class="txt"><div class="t">Starting format</div><div class="d">TAPE remembers your last choice unless you set this.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Starting format"><option value="last">Last used</option><option value="wav">WAV</option><option value="mp3">MP3</option></select></div>
+        <div class="row" data-key="recording.mp3Kbps" data-num><div class="txt"><div class="t">MP3 quality</div><div class="d">Higher sounds better and makes bigger files. 320 kbps ≈ 2.4 MB per minute.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="MP3 quality"><option value="128">128 kbps</option><option value="192">192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+        <div class="row" data-key="recording.wavRate" data-num><div class="txt"><div class="t">Sample rate</div><div class="d">48 kHz matches what browsers play. 44.1 kHz is CD rate. Applies to WAV and MP3.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Sample rate"><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select></div>
+        <div class="row" data-key="recording.wavBits" data-num><div class="txt"><div class="t">WAV bit depth</div><div class="d">24-bit leaves more headroom for editing; files are 50% bigger. MP3 is always made from 16-bit.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="WAV bit depth"><option value="16">16-bit</option><option value="24">24-bit</option></select></div>
+      </div>
+
+      <div class="group-h">Appearance<button class="link" data-reset-section="appearance">Reset section</button></div>
+      <div class="group">
+        <div class="row" data-key="appearance.theme"><div class="txt"><div class="t">Theme</div><div class="d">Applies right away.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Theme"><option value="graphite">Graphite</option><option value="paper">Paper</option><option value="kammer">Kammer</option></select></div>
+        <div class="row" data-key="appearance.accent"><div class="txt"><div class="t">Accent</div><div class="d">Used for the waveform, selection and focus. Red is reserved for recording.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button>
+          <div class="swatches" role="radiogroup" aria-label="Accent">
+            <button class="swatch" role="radio" aria-checked="false" data-acc="amber" style="background:#F2A93B" aria-label="Amber" title="Amber"></button>
+            <button class="swatch" role="radio" aria-checked="false" data-acc="teal" style="background:#2BB3A3" aria-label="Teal" title="Teal"></button>
+            <button class="swatch" role="radio" aria-checked="false" data-acc="ice" style="background:#5AA9F0" aria-label="Ice blue" title="Ice blue"></button>
+            <button class="swatch" role="radio" aria-checked="false" data-acc="lime" style="background:#A6E22E" aria-label="Lime" title="Lime"></button>
+          </div></div>
+        <div class="row" data-key="appearance.textScale" data-num><div class="txt"><div class="t">Text size</div><div class="d">Scales all text in TAPE.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Text size"><option value="1">100%</option><option value="1.1">110%</option><option value="1.25">125%</option></select></div>
+        <div class="row" data-key="appearance.customIcon"><div class="icon-prev"><img id="iconPrev" alt=""></div><div class="txt"><div class="t">App icon</div><div class="d" id="iconDesc">Shown on the window and taskbar. .ico, .png or .svg — TAPE keeps its own copy.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="btn" id="chooseIcon">Choose…</button></div>
+      </div>
+
+      <div class="group-h">Behavior<button class="link" data-reset-section="behavior">Reset section</button></div>
+      <div class="group">
+        <div class="row" data-key="behavior.alwaysOnTop"><div class="txt"><div class="t">Keep TAPE on top</div><div class="d">Stays above other windows so Stop is always in reach.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="false" aria-label="Keep TAPE on top"></button></div>
+        <div class="row" data-key="behavior.confirmClose"><div class="txt"><div class="t">Ask before closing during a recording</div><div class="d">If off, closing TAPE stops and saves the recording.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Ask before closing during a recording"></button></div>
+      </div>
+
+      <div class="group-h" id="grpEditor">Editor<button class="link" data-reset-section="editor">Reset section</button></div>
+      <div class="group">
+        <div class="row" data-key="editor.edgeFades"><div class="txt"><div class="t">Edge fades</div><div class="d">5 ms fade in/out on every slice so cuts don't click.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Edge fades"></button></div>
+        <div class="row" data-key="editor.clickToPlay"><div class="txt"><div class="t">Click a slice to hear it</div><div class="d">Clicking a slice in the editor plays it; click it again to stop. Off: a click only selects it.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Click a slice to hear it"></button></div>
+        <div class="row" data-key="editor.suggestThreshold" data-num><div class="txt"><div class="t">Suggest: quiet means below</div><div class="d">Where Suggest slices starts. Lower finds only true silence; higher also splits on soft passages.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Suggest quiet threshold"><option value="-70">−70 dBFS</option><option value="-65">−65 dBFS</option><option value="-60">−60 dBFS</option><option value="-55">−55 dBFS</option><option value="-50">−50 dBFS</option><option value="-45">−45 dBFS</option><option value="-40">−40 dBFS</option><option value="-35">−35 dBFS</option><option value="-30">−30 dBFS</option></select></div>
+        <div class="row" data-key="editor.suggestGap" data-num><div class="txt"><div class="t">Suggest: for at least</div><div class="d">How long the quiet has to last before Suggest splits there.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Suggest minimum quiet gap"><option value="0.2">0.2 s</option><option value="0.5">0.5 s</option><option value="1">1.0 s</option><option value="1.5">1.5 s</option><option value="2">2.0 s</option><option value="3">3.0 s</option><option value="5">5.0 s</option></select></div>
+      </div>
+
+      <div class="group-h" id="grpEffects">Editor › Effects</div>
+      <div class="group">
+        <div class="row" data-key="editor.fxShowOnOpen"><div class="txt"><div class="t">Show the effects bar when the editor opens</div><div class="d">Off: the bar starts collapsed to its strip. F opens it.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Show the effects bar when the editor opens"></button></div>
+        <div class="row" data-key="editor.fxLoop"><div class="txt"><div class="t">Loop the slice while tuning</div><div class="d">Play slice repeats until you stop it, while the effects bar is open. L switches it in the editor.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Loop the slice while tuning"></button></div>
+        <div class="row" data-key="editor.fxLimiter"><div class="txt"><div class="t">Limiter on for new chains</div><div class="d">Keeps stacked boosts from clipping. Skipped on a slice with no effects, so that export stays an exact copy.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Limiter on for new chains"></button></div>
+        <div class="row" data-key="editor.fxCeiling" data-num><div class="txt"><div class="t">Limiter ceiling for new chains</div><div class="d">Highest true peak the limiter lets through.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Limiter ceiling for new chains"><option value="-6">−6.0 dBTP</option><option value="-4">−4.0 dBTP</option><option value="-3">−3.0 dBTP</option><option value="-2">−2.0 dBTP</option><option value="-1.5">−1.5 dBTP</option><option value="-1">−1.0 dBTP</option><option value="-0.5">−0.5 dBTP</option><option value="-0.3">−0.3 dBTP</option><option value="-0.1">−0.1 dBTP</option><option value="0">0.0 dBTP</option></select></div>
+        <div class="row" data-key="editor.fxTempo" data-num><div class="txt"><div class="t">Default tempo for new chains</div><div class="d">Used by Delay sync and LFO sync, on slices you haven't set a tempo on.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Default tempo for new chains"><option value="60">60 bpm</option><option value="70">70 bpm</option><option value="80">80 bpm</option><option value="85">85 bpm</option><option value="90">90 bpm</option><option value="95">95 bpm</option><option value="100">100 bpm</option><option value="105">105 bpm</option><option value="110">110 bpm</option><option value="115">115 bpm</option><option value="120">120 bpm</option><option value="125">125 bpm</option><option value="128">128 bpm</option><option value="130">130 bpm</option><option value="135">135 bpm</option><option value="140">140 bpm</option><option value="150">150 bpm</option><option value="160">160 bpm</option><option value="170">170 bpm</option><option value="174">174 bpm</option><option value="180">180 bpm</option><option value="190">190 bpm</option><option value="200">200 bpm</option></select></div>
+        <div class="row" data-key="editor.fxDelaySync"><div class="txt"><div class="t">Delay starts synced to tempo</div><div class="d">Off: new delays start in milliseconds.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Delay starts synced to tempo"></button></div>
+        <div class="row" data-key="editor.fxLfoSync"><div class="txt"><div class="t">LFOs start synced to tempo</div><div class="d">Off: new LFOs start in Hz.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="false" aria-label="LFOs start synced to tempo"></button></div>
+        <div class="row"><div class="txt"><div class="t">Presets</div><div class="d">Your saved effect presets live in one file. The built-ins can't be changed or deleted.</div></div><button class="btn" id="openPresets"><svg><use href="#i-folder"/></svg>Open presets folder</button></div>
+      </div>
+
+      <div class="group-h">Logging<button class="link" data-reset-section="logging">Reset section</button></div>
+      <div class="group">
+        <div class="row" data-key="logging.level"><div class="txt"><div class="t">Log detail</div><div class="d">Detailed helps when something goes wrong. Logs rotate at 5 MB × 5.</div></div><button class="reset" aria-label="Reset to default" title="Reset to default"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" aria-label="Log detail"><option value="error">Errors only</option><option value="info">Normal</option><option value="debug">Detailed</option></select></div>
+        <div class="row"><div class="txt"><div class="t">Logs folder</div><div class="d mono" id="logsDir"></div></div><button class="btn" id="openLogs"><svg><use href="#i-folder"/></svg>Open</button><button class="btn" id="copyDiag"><svg><use href="#i-copy"/></svg>Copy diagnostics</button></div>
+      </div>
+
+      <div class="group-h">Advanced<button class="link" id="advToggle" aria-expanded="false">Show</button></div>
+      <div class="adv" id="adv">
+        <div class="group">
+          <div class="row"><div class="txt"><div class="t">Settings profile</div><div class="d">Save your settings to a file, or load them on another PC.</div></div><button class="btn" id="importSettings">Import…</button><button class="btn" id="exportSettings">Export…</button></div>
+          <div class="row"><div class="txt"><div class="t">Reset everything</div><div class="d">Puts every setting back to how TAPE shipped. Recordings are not touched.</div></div><button class="btn danger" id="resetAll">Reset all…</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shortcuts -->
+  <section class="sheet" id="shortcuts" aria-label="Keyboard shortcuts" role="dialog" aria-modal="true">
+    <div class="sheet-head"><h2>Keyboard shortcuts</h2><span class="push"></span><button class="tb-btn" data-close aria-label="Close (Esc)" title="Close (Esc)"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="kbd-list">
+        <div>Record / Stop</div><div><kbd>Space</kbd> or <kbd>R</kbd></div>
+        <div>Switch WAV / MP3</div><div><kbd>M</kbd></div>
+        <div>Choose browser</div><div><kbd>B</kbd></div>
+        <div>Open output folder</div><div><kbd>Ctrl</kbd><kbd>O</kbd></div>
+        <div>Edit recordings (slice editor)</div><div><kbd>Ctrl</kbd><kbd>E</kbd></div>
+        <div>Settings</div><div><kbd>Ctrl</kbd><kbd>,</kbd></div>
+        <div>This list</div><div><kbd>?</kbd></div>
+        <div>Close sheet or menu</div><div><kbd>Esc</kbd></div>
+        <div>Move between controls</div><div><kbd>Tab</kbd> <kbd>Shift</kbd><kbd>Tab</kbd></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

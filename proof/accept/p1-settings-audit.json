@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "key": "general.folder",
+      "title": "Save recordings to",
+      "desc": "C:\\Users\\grant\\Desktop\\sounds",
+      "control": "button",
+      "reset": true
+    },
+    {
+      "key": "general.namePattern",
+      "title": "File name",
+      "desc": "Date and time fill in when you press Record. Preview: TAPE_2026-11-18_1631.wav",
+      "control": "input",
+      "reset": true
+    },
+    {
+      "key": "general.revealAfterSave",
+      "title": "Show the file after saving",
+      "desc": "Opens the folder with the new recording selected.",
+      "control": "toggle",
+      "reset": true
+    },
+    {
+      "key": "recording.defaultBrowser",
+      "title": "Browser to record",
+      "desc": "Picked when TAPE opens, if it's running. Switch any time from the main window.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "recording.startFormat",
+      "title": "Starting format",
+      "desc": "TAPE remembers your last choice unless you set this.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "recording.mp3Kbps",
+      "title": "MP3 quality",
+      "desc": "Higher sounds better and makes bigger files. 320 kbps ≈ 2.4 MB per minute.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "recording.wavRate",
+      "title": "Sample rate",
+      "desc": "48 kHz matches what browsers play. 44.1 kHz is CD rate. Applies to WAV and MP3.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "recording.wavBits",
+      "title": "WAV bit depth",
+      "desc": "24-bit leaves more headroom for editing; files are 50% bigger. MP3 is always made from 16-bit.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "appearance.theme",
+      "title": "Theme",
+      "desc": "Applies right away.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "appearance.accent",
+      "title": "Accent",
+      "desc": "Used for the waveform, selection and focus. Red is reserved for recording.",
+      "control": "swatches",
+      "reset": true
+    },
+    {
+      "key": "appearance.textScale",
+      "title": "Text size",
+      "desc": "Scales all text in TAPE.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "appearance.customIcon",
+      "title": "App icon",
+      "desc": "Shown on the window and taskbar. .ico, .png or .svg — TAPE keeps its own copy.",
+      "control": "button",
+      "reset": true
+    },
+    {
+      "key": "behavior.alwaysOnTop",
+      "title": "Keep TAPE on top",
+      "desc": "Stays above other windows so Stop is always in reach.",
+      "control": "toggle",
+      "reset": true
+    },
+    {
+      "key": "behavior.confirmClose",
+      "title": "Ask before closing during a recording",
+      "desc": "If off, closing TAPE stops and saves the recording.",
+      "control": "toggle",
+      "reset": true
+    },
+    {
+      "key": "editor.edgeFades",
+      "title": "Edge fades",
+      "desc": "5 ms fade in/out on every slice so cuts don't click.",
+      "control": "toggle",
+      "reset": true
+    },
+    {
+      "key": "editor.clickToPlay",
+      "title": "Click a slice to hear it",
+      "desc": "Clicking a slice in the editor plays it; click it again to stop. Off: a click only selects it.",
+      "control": "toggle",
+      "reset": true
+    },
+    {
+      "key": "editor.suggestThreshold",
+      "title": "Suggest: quiet means below",
+      "desc": "Where Suggest slices starts. Lower finds only true silence; higher also splits on soft passages.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "editor.suggestGap",
+      "title": "Suggest: for at least",
+      "desc": "How long the quiet has to last before Suggest splits there.",
+      "control": "select",
+      "reset": true
+    },
+    {
+      "key": "logging.level",
+      "title": "Log detail",
+      "desc": "Detailed helps when something goes wrong. Logs rotate at 5 MB × 5.",
+      "control": "select",
+      "reset": true
+    }
+  ],
+  "text": "Settings\nGENERAL\nReset section\nSave recordings to\nC:\\Users\\grant\\Desktop\\sounds\nChange…\nFile name\nDate and time fill in when you press Record. Preview: TAPE_2026-11-18_1631.wav\nShow the file after saving\nOpens the folder with the new recording selected.\nRECORDING\nReset section\nBrowser to record\nPicked when TAPE opens, if it's running. Switch any time from the main window.\nGoogle Chrome\nMicrosoft Edge\nFirefox\nBrave\nOpera\nVivaldi\nStarting format\nTAPE remembers your last choice unless you set this.\nLast used\nWAV\nMP3\nMP3 quality\nHigher sounds better and makes bigger files. 320 kbps ≈ 2.4 MB per minute.\n128 kbps\n192 kbps\n256 kbps\n320 kbps\nSample rate\n48 kHz matches what browsers play. 44.1 kHz is CD rate. Applies to WAV and MP3.\n44.1 kHz\n48 kHz\nWAV bit depth\n24-bit leaves more headroom for editing; files are 50% bigger. MP3 is always made from 16-bit.\n16-bit\n24-bit\nAPPEARANCE\nReset section\nTheme\nApplies right away.\nGraphite\nPaper\nKammer\nAccent\nUsed for the waveform, selection and focus. Red is reserved for recording.\nText size\nScales all text in TAPE.\n100%\n110%\n125%\nApp icon\nShown on the window and taskbar. .ico, .png or .svg — TAPE keeps its own copy.\nChoose…\nBEHAVIOR\nReset section\nKeep TAPE on top\nStays above other windows so Stop is always in reach.\nAsk before closing during a recording\nIf off, closing TAPE stops and saves the recording.\nEDITOR\nReset section\nEdge fades\n5 ms fade in/out on every slice so cuts don't click.\nClick a slice to hear it\nClicking a slice in the editor plays it; click it again to stop. Off: a click only selects it.\nSuggest: quiet means below\nWhere Suggest slices starts. Lower finds only true silence; higher also splits on soft passages.\n−70 dBFS\n−65 dBFS\n−60 dBFS\n−55 dBFS\n−50 dBFS\n−45 dBFS\n−40 dBFS\n−35 dBFS\n−30 dBFS\nSuggest: for at least\nHow long the quiet has to last before Suggest splits there.\n0.2 s\n0.5 s\n1.0 s\n1.5 s\n2.0 s\n3.0 s\n5.0 s\nLOGGING\nReset section\nLog detail\nDetailed helps when something goes wrong. Logs rotate at 5 MB × 5.\nErrors only\nNormal\nDetailed\nLogs folder\nC:\\Users\\grant\\AppData\\Local\\TAPE\\logs\nOpen\nCopy diagnostics\nADVANCED\nShow"
+}

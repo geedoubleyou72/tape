@@ -1,0 +1,57 @@
+{
+  "general": {
+    "folder": "C:\\Users\\grant\\Desktop\\sounds",
+    "namePattern": "TAPE_{date}_{time}",
+    "revealAfterSave": false
+  },
+  "recording": {
+    "defaultBrowser": "Chrome",
+    "startFormat": "last",
+    "lastFormat": "wav",
+    "mp3Kbps": 320,
+    "wavRate": 48000,
+    "wavBits": 16,
+    "lastFile": {
+      "path": "C:\\Users\\grant\\Desktop\\sounds\\TAPE_2026-11-18_1627.wav",
+      "seconds": 3.771,
+      "bytes": 724160,
+      "format": "wav"
+    }
+  },
+  "appearance": {
+    "theme": "graphite",
+    "accent": "amber",
+    "textScale": 1,
+    "customIcon": false
+  },
+  "behavior": {
+    "alwaysOnTop": false,
+    "confirmClose": true
+  },
+  "logging": {
+    "level": "info"
+  },
+  "editor": {
+    "edgeFades": true,
+    "clickToPlay": true,
+    "suggestThreshold": -50,
+    "suggestGap": 1,
+    "lastFormat": "wav",
+    "panelWidth": 300,
+    "panelOpen": true,
+    "bounds": {
+      "x": 862,
+      "y": 440,
+      "width": 1106,
+      "height": 664
+    }
+  },
+  "window": {
+    "bounds": {
+      "x": 1434,
+      "y": 612,
+      "width": 638,
+      "height": 564
+    }
+  }
+}

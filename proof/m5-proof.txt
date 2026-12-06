@@ -1,0 +1,26 @@
+TAPE M5 proof - 2026-11-30T23:44:53.441Z - node 22.22.0 - Windows_NT 10.0.26300
+source C:\Users\grant\Desktop\sounds\TAPE_2026-11-27_2038.wav
+PASS  read: 48000 Hz 16-bit 2 ch, 5025831 frames = 104.705 s, data @44 (20103324 bytes)
+PASS  peaks: 157058 peaks of 32 frames, 10471 blocks of 480 frames, max 0.5381 (= -5.4 dBFS) both ways, 36 ms
+PASS  suggest: -50 dBFS / 1.0 s -> [[1.71,6],[7.93,12.38],[13.28,19.25],[21.05,23.74],[24.63,67.29],[69.43,93.29]]
+PASS  wav names: TAPE_2026-11-27_2038_SLICE_01_intro.wav, TAPE_2026-11-27_2038_SLICE_02.wav, TAPE_2026-11-27_2038_SLICE_03_outro.wav next to the copy (11 ms; events 1:run 1:ok 2:run 2:ok 3:run 3:ok)
+      TAPE_2026-11-27_2038_SLICE_01_intro.wav: 102960 frames (want round(3.855*48000) - round(1.71*48000) = 102960) = 2.145 s
+      TAPE_2026-11-27_2038_SLICE_02.wav: 102960 frames (want round(6*48000) - round(3.855*48000) = 102960) = 2.145 s
+      TAPE_2026-11-27_2038_SLICE_03_outro.wav: 213600 frames (want round(12.38*48000) - round(7.93*48000) = 213600) = 4.450 s
+PASS  wav frames: every slice: frame count == round(e*rate) - round(s*rate)
+PASS  wav format: every slice: fmt chunk byte-identical to the source (same rate/depth/channels)
+PASS  wav body: every slice: bytes between the 240-frame fades identical to the source
+PASS  fades: first and last sample 0, mid-fade sample = source x 120/240 (±1)
+PASS  collision: second export -> TAPE_2026-11-27_2038_SLICE_01_intro-02.wav, TAPE_2026-11-27_2038_SLICE_02-02.wav, TAPE_2026-11-27_2038_SLICE_03_outro-02.wav (nothing overwritten)
+PASS  fades off: edge fades off: every slice byte-identical to its range of the source
+PASS  folder error: export to C:\Windows\System32\TAPE-m5-proof -> folderError ENOENT, 0 written
+PASS  mp3 names: TAPE_2026-11-27_2038_SLICE_01_intro.mp3, TAPE_2026-11-27_2038_SLICE_02.mp3, TAPE_2026-11-27_2038_SLICE_03_outro.mp3 (180 ms)
+      TAPE_2026-11-27_2038_SLICE_01_intro.mp3: 87791 bytes, decodes to 2.173 s @ 48000 Hz (slice 2.145 s, diff 28.0 ms)
+      TAPE_2026-11-27_2038_SLICE_02.mp3: 87791 bytes, decodes to 2.173 s @ 48000 Hz (slice 2.145 s, diff 28.0 ms)
+      TAPE_2026-11-27_2038_SLICE_03_outro.mp3: 179951 bytes, decodes to 4.477 s @ 48000 Hz (slice 4.450 s, diff 27.0 ms)
+PASS  mp3 decode: every MP3 slice decodes with the helper; duration within 50 ms of the slice (MP3 frame/priming)
+PASS  name rules: "a/b" -> Names can't use \ / : * ? " < > | | "xxxxxxxx…" -> Up to 60 characters. | "end." -> Windows doesn't allow a name ending in a dot or space. | "trail " -> ok | "chorus" -> ok | "" -> ok | "take 2 (…" -> ok
+PASS  numbering: SLICE_007_x.wav (120 slices), SLICE_07.mp3 (99 slices)
+PASS  original untouched: md5 c41581c49ca24ab6432563bd7470f175 before == after (Desktop\sounds original), copy c41581c49ca24ab6432563bd7470f175 before == after
+done in 526 ms
+RESULT: PASS (16/16 pass)

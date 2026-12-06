@@ -1,0 +1,59 @@
+TAPE editor acceptance (M5 slices + M9 effects) - 2026-11-30T23:46:05.526Z - session 35f18d - 60 s
+PASS  open from Edit: titlebar Edit opened the editor window
+PASS  library: library shown=true, 28 rows, foot "Desktop\sounds · 28 recordings"
+PASS  window size: editor 1112x672 (min 820x480)
+PASS  open WAV: "TAPE_2026-11-27_2038.wav" 104.705 s; status bar: 48 kHz · 16-bit · stereo · WAV01:44.70520 MB Drag across the waveform to make a 
+PASS  playback: after 1.5 s: through the effects engine=true, playhead 1.429 s, underruns 0, meter peak 0.000
+PASS  suggest: S key -> card with 6 ghosts at -50 dBFS / 1 s; Use these -> [[1.71,6],[7.93,12.38],[13.28,19.25],[21.05,23.74],[24.63,67.29],[69.43,93.29]]
+PASS  rename: list shows ["TAPE_2026-11-27_2038_SLICE_01_intro.wav","TAPE_2026-11-27_2038_SLICE_02.wav","TAPE_2026-11-27_2038_SLICE_03.wav","TAPE_2026-11-27_2038_SLICE_04.wav","TAPE_2026-11-27_2038_SLICE_05.wav","TAPE_2026-11-27_2038_SLICE_06.wav"]
+PASS  click to preview: click slice 2 -> playing true, playhead 8.757 inside 7.93-12.38; click again -> playing false, parked at 7.93
+PASS  export WAV: phase done; TAPE_2026-11-27_2038_SLICE_01_intro.wav, TAPE_2026-11-27_2038_SLICE_02.wav, TAPE_2026-11-27_2038_SLICE_03.wav, TAPE_2026-11-27_2038_SLICE_04.wav, TAPE_2026-11-27_2038_SLICE_05.wav, TAPE_2026-11-27_2038_SLICE_06.wav; frame counts match
+PASS  export done panel: Saved 6 slices next to the original in work. The original is untouched. Show in folderKeep editing
+PASS  export MP3: phase done; TAPE_2026-11-27_2038_SLICE_01_intro.mp3 174191 B, TAPE_2026-11-27_2038_SLICE_02.mp3 179951 B, TAPE_2026-11-27_2038_SLICE_03.mp3 241391 B, TAPE_2026-11-27_2038_SLICE_04.mp3 109871 B, TAPE_2026-11-27_2038_SLICE_05.mp3 1709231 B, TAPE_2026-11-27_2038_SLICE_06.mp3 956591 B
+PASS  lastFormat remembered: editor.lastFormat = mp3
+PASS  folder error: phase folder; card: Can't save to TAPE-accept-test TAPE can't find that folder. It may have been moved or renamed, or it's on a dr
+PASS  open error: overlay shown=true: TAPE couldn't read not-really-audio.mp3. It may be damaged, still downloading, or not really an MP3. Nothing was changed
+PASS  slices kept on re-open: re-opened after the error: [[1.71,6],[7.93,12.38],[13.28,19.25],[21.05,23.74],[24.63,67.29],[69.43,93.29]]
+PASS  layout 1100x660: width 1112, titlebar top 0, past right edge: none
+PASS  resize: waveform 786,197 -> maximized 3088,917 -> restored 786,197
+PASS  layout 820x480: width 820, titlebar top 0, past right edge: none
+PASS  tab order: fmtSeg > exFolder > exGo > btnKeys > btnOpen > btnPlay > btnPlaySl > zOut > zIn > zFit > btnUndo > btnSuggest > btnPanel > fx-grip > fxPreset > fxLoop > BUTTON > fxColl > mod > btn > btn > btn > btn > fxFirstEq > splitter > clearAll > sl > f-label > f-s > f-e > dPlay > dZoom > dDel > fmtSeg > exFolder > exGo > btnKeys > btnOpen > btnPlay > btnPlaySl > zOut > zIn > zFit > btnUndo > btnSuggest > btnPanel > fx-grip > fxPreset > fxLoop > BUTTON > fxColl > mod > btn > btn > btn > btn > fxFirstEq > splitter > clearAll > sl
+PASS  fx · effects bar loaded: fx-bar.mjs + preview engine over tape-app:// (CSP script-src tape-app:)
+PASS  fx · bar docked under the waveform: 10 chips in signal order: Pitch > Robot > EQ > 808 Tone > Chorus > Flanger > Echo > Delay > Output > Modulators; bar 267 px
+PASS  fx · keys: 7 selects Echo, Shift+→ steps ×10: slice 2 echo {"on":true,"time":380,"repeats":4,"tone":4500,"mix":50}
+PASS  fx · Del inside the bar + undo: Del -> slices 6 (was 6), mix reset to 30; Ctrl+Z -> mix 50
+PASS  fx · Tape speed 0.85 + plays readout: slice 3: plays 7.024 s (source 5.970 s)
+PASS  fx · preview through the chain: playing true, wet true, loop true, playhead 9.818 in 7.93-12.38, underruns 0, slow quanta 0, peak 0.053
+PASS  fx · B: Original / Effects (E13): B -> crossfade 0 (original), B -> 1 (effects), same position, no re-seek
+PASS  fx · preset saved: C:\Users\grant\AppData\Local\TAPE\presets\presets.json: has "Accept test" (echo on); head shows "Accept test"
+PASS  fx · built-in preset loads: slice 1 -> {"pn":"Telephone","eq":true}
+PASS  fx · 820x480 slice list: 2 whole rows in a 157 px list, detail overlaps: false, short-window mode true
+PASS  layout 820x480 with effects: width 820, titlebar top 0, past right edge: none
+PASS  fx · export label + lock (D34): "Export 6 slices · 3 with effects"; while rendering: chips locked true, bar says "Rendering slice 2 of 6 through Echo → Output Effects are locked while TAPE exports. Stop from the panel on the right; fi"
+PASS  fx · export with effects: phase done; TAPE_2026-11-27_2038_SLICE_01_intro-02.wav, TAPE_2026-11-27_2038_SLICE_02-02.wav, TAPE_2026-11-27_2038_SLICE_03-02.wav, TAPE_2026-11-27_2038_SLICE_04-02.wav, TAPE_2026-11-27_2038_SLICE_05-02.wav, TAPE_2026-11-27_2038_SLICE_06-02.wav; frame counts match (speed changes length)
+PASS  fx · preview == export (byte-identical): slice 2: identical (213600 vs 213600 frames, underruns 0); slice 3: identical (337129 vs 337129 frames, underruns 0)
+PASS  fx · whole-file export (D28): target "Whole file", button "Export with effects", name "TAPE_2026-11-27_2038_FX.wav"; phase done; TAPE_2026-11-27_2038_FX.wav 5025831 frames (source 5025831)
+PASS  fx · undo + CSP: Ctrl+Z ×2 -> 6 slices back; CSP violations during the effects phase: none
+PASS  a4 · key 2 = Robot, 6 stage tabs, Mod in the side well: {"mod":"robot","tabs":"tune,formant,vocoder,ring,reson,crush","chips":"pitch,robot,eq,tone808,chorus,flanger,echo,delay,out,mod","side":true}
+PASS  a4 · Ring mod on by Enter on its tab, 55 Hz: {"on":true,"ring":{"on":true,"shape":"sine","freq":55,"mix":100},"pips":1}
+PASS  a4 · Enter on the Robot chip bypasses all six (D37): bypass -> robot.on false, chip grey true, "Robot is bypassed — all six stages are skipped. Their settin"; Enter again -> true
+PASS  a4 · 0 = Modulators; LFO on opens the picker; Ring mod › Frequency: picker opened true; LFO 1 {"on":true,"target":"ring.freq","shape":"sine","sync":false,"hz":1,"note":"1/4","depth":50,"seed":1592590337}; range "20 Hz – 174 Hz"; chip "Ring Hz"
+PASS  a4 · ↗ opens Ring, moving control: band + marker + ∿1 (A4.4): {"mod":"robot","st":"ring","focus":"vb-ring-freq","badge":"∿1","band":true,"marker":true,"tab":true}
+PASS  a4 · preview through Ring mod + LFO 1, marker moving: {"play":true,"viaFx":true,"wet":true,"under":0,"slow":0,"state":null}; marker calc(46.7824% - 3px) -> calc(16.9739% - 3px)
+PASS  a4 · preview == export, Ring mod + LFO (byte-identical): export done; slice 2: identical (213600 vs 213600 frames, underruns 0)
+PASS  a4 · v1 preset with drums loads, "drums removed" (D47): row "Accept legacy 808808 Tone · Delay · drums removed"; toast "Loaded “Accept legacy 808”. Its drum pattern was left out — the drum machine was removed"; tempo 96
+PASS  a4 · forced Ring mod failure: slice selected, Robot opens on Ring (D35/R22): {"phase":"partial","sel":2,"want":2,"mod":"robot","st":"ring","reasons":["it couldn't be rendered with its effects (Ring mod stopped)"]}
+PASS  a4 · close prompt counts an unsaved whole-file chain: {"dirty":1,"whole":true}
+PASS  a4 · undo restores the slices: 6 of 6 slices back
+PASS  settings rows: ["editor.edgeFades","editor.clickToPlay","editor.suggestThreshold","editor.suggestGap","editor.fxShowOnOpen","editor.fxLoop","editor.fxLimiter","editor.fxCeiling","editor.fxTempo","editor.fxDelaySync","editor.fxLfoSync"]
+PASS  fx · settings rows (A3.12): group "Editor › Effects" with Open presets folder; 7 effects rows
+PASS  fx · settings apply live: recorder Settings tempo 95 -> new chains in the editor start at 95 bpm
+PASS  edge fades live: toggle in recorder Settings -> editor.edgeFades=false, editor footer "No edge fades · Settings"
+PASS  theme paper: recorder Settings theme -> editor body data-theme=paper
+PASS  theme kammer: recorder Settings theme -> editor body data-theme=kammer
+PASS  original untouched: TAPE_2026-11-27_2038.wav md5 c41581c49ca24ab6432563bd7470f175 unchanged
+PASS  log: session 35f18d: {"open":true,"peaks":true,"suggest":true,"export":true,"slice":true,"mp3":true,"folder":true,"openfail":true,"fxEngine":true,"fxChain":true,"fxRender":true,"fxPreset":true,"a4Stage":true,"a4Lfo":true,"a4Drums":true,"a4Fail":true,"fxLoaded":true,"fxWhole":true} (247 lines)
+PASS  settings restored: settings.json restored from settings.backup.json
+PASS  presets restored: no presets.json before the run; the test one is removed
+RESULT: PASS (56/56 pass)
+screenshots: proof\accept-ed\*.png

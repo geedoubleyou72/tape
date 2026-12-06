@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAPE — clickable mockup (design proof, not app code)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --font-ui: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --text-scale: 1;
+  --fs-caption: calc(11px * var(--text-scale));
+  --fs-body: calc(13px * var(--text-scale));
+  --fs-label: calc(12px * var(--text-scale));
+  --fs-title: calc(15px * var(--text-scale));
+  --fs-timer: calc(28px * var(--text-scale));
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --r-window:8px; --r-panel:12px; --r-control:7px; --r-pill:999px;
+  --dur-fast:160ms; --dur-base:240ms; --dur-slow:420ms;
+  --ease-spring: cubic-bezier(.2,.9,.25,1.12);
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --z-canvas:1; --z-overlay:10; --z-popover:20; --z-sheet:30; --z-toast:40;
+
+  /* semantic, theme-independent */
+  --rec:#FF453A; --ok:#32D74B; --warn:#FFB340; --err:#FF6961;
+  --meter-lo:#32D74B; --meter-mid:#FFD60A; --meter-hi:#FF453A;
+}
+/* Graphite (default dark) */
+[data-theme="graphite"]{
+  --desk:#0C0C0E;
+  --window:#151518;
+  --surface-base:#1B1B1F;
+  --surface-raised:#24242A;
+  --surface-sunken:#101013;
+  --surface-hover:#2C2C33;
+  --sheet-scrim:rgba(10,10,12,.55);
+  --sheet:rgba(28,28,33,.92);
+  --hairline:rgba(255,255,255,.08);
+  --hairline-strong:rgba(255,255,255,.14);
+  --text-1:#EDEDF0; --text-2:#A9A9B3; --text-3:#8E8E98;
+  --shadow-window:0 1px 0 rgba(255,255,255,.04) inset, 0 2px 6px rgba(0,0,0,.35), 0 18px 48px rgba(0,0,0,.55);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+  --wave-idle:#5C5C66;
+}
+/* Paper (light) */
+[data-theme="paper"]{
+  --desk:#D9D7D2;
+  --window:#F4F3F0;
+  --surface-base:#FBFAF8;
+  --surface-raised:#FFFFFF;
+  --surface-sunken:#ECEAE6;
+  --surface-hover:#E6E4DF;
+  --sheet-scrim:rgba(60,55,50,.25);
+  --sheet:rgba(250,249,247,.94);
+  --hairline:rgba(0,0,0,.09);
+  --hairline-strong:rgba(0,0,0,.16);
+  --text-1:#1C1C1E; --text-2:#55555C; --text-3:#63636B;
+  --err:#C4261C; --warn:#A35F00;
+  --shadow-window:0 2px 6px rgba(0,0,0,.10), 0 18px 48px rgba(0,0,0,.18);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.14);
+  --wave-idle:#B5B2AB;
+}
+/* Kammer (walnut + brass) */
+[data-theme="kammer"]{
+  --desk:#0D0A08;
+  --window:#18120E;
+  --surface-base:#1F1813;
+  --surface-raised:#2A2019;
+  --surface-sunken:#120D0A;
+  --surface-hover:#33271E;
+  --sheet-scrim:rgba(8,6,4,.55);
+  --sheet:rgba(34,26,20,.94);
+  --hairline:rgba(214,178,120,.12);
+  --hairline-strong:rgba(214,178,120,.22);
+  --text-1:#EFE6D6; --text-2:#BBA98E; --text-3:#9A8A72;
+  --shadow-window:0 1px 0 rgba(214,178,120,.06) inset, 0 2px 6px rgba(0,0,0,.4), 0 18px 48px rgba(0,0,0,.6);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.5);
+  --wave-idle:#5E4F40;
+}
+/* Accents — fill is for marks/fills, text variant passes 4.5:1 on the theme surfaces */
+[data-accent="amber"]{ --accent:#F2A93B; --accent-ink:#1E1404; --accent-soft:rgba(242,169,59,.16); }
+[data-accent="teal"] { --accent:#2BB3A3; --accent-ink:#04201D; --accent-soft:rgba(43,179,163,.16); }
+[data-accent="ice"]  { --accent:#5AA9F0; --accent-ink:#04182B; --accent-soft:rgba(90,169,240,.16); }
+[data-accent="lime"] { --accent:#A6E22E; --accent-ink:#172204; --accent-soft:rgba(166,226,46,.16); }
+[data-theme="graphite"],[data-theme="kammer"]{ --accent-text:var(--accent); --accent-mark:var(--accent); }
+[data-theme="paper"]{ --accent-mark:var(--accent-text); }
+[data-theme="paper"][data-accent="amber"]{ --accent-text:#8A5600; }
+[data-theme="paper"][data-accent="teal"]{ --accent-text:#0B6E63; }
+[data-theme="paper"][data-accent="ice"]{ --accent-text:#1F5F99; }
+[data-theme="paper"][data-accent="lime"]{ --accent-text:#4A6A00; }
+
+/* ============ PAGE (mockup scaffolding, not the app) ============ */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--desk);font-family:var(--font-ui);color:var(--text-1);
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;transition:background var(--dur-slow) var(--ease-out)}
+.mock-bar{width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px;
+  background:#000;border-bottom:1px solid #222;font:500 11px/1 var(--font-ui);color:#8a8a92}
+.mock-bar b{color:#cfcfd4;letter-spacing:.08em;margin-right:8px}
+.mock-bar button{font:500 11px/1 var(--font-ui);color:#cfcfd4;background:#1a1a1d;border:1px solid #2c2c31;
+  padding:6px 9px;border-radius:6px;cursor:pointer}
+.mock-bar button[aria-pressed="true"]{background:#2c2c31;color:#fff;border-color:#55555c}
+.mock-bar .sep{width:1px;height:18px;background:#2c2c31;margin:0 4px}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:32px}
+.mock-note{font:400 11px/1.5 var(--font-ui);color:#77777f;text-align:center;padding:0 0 18px}
+
+/* ============ WINDOW ============ */
+.win{position:relative;width:520px;height:368px;min-width:440px;min-height:320px;resize:both;overflow:hidden;
+  background:var(--window);border-radius:var(--r-window);box-shadow:var(--shadow-window);
+  border:1px solid var(--hairline-strong);display:grid;grid-template-rows:32px 48px 1fr 72px 32px;
+  font-size:var(--fs-body);transition:background var(--dur-slow) var(--ease-out)}
+.titlebar{display:flex;align-items:center;padding-left:12px;gap:8px;user-select:none}
+.titlebar .mark{width:16px;height:16px;color:var(--accent-mark)}
+.titlebar .name{font:600 var(--fs-label)/1 var(--font-ui);letter-spacing:.14em;color:var(--text-1)}
+.titlebar .drag{flex:1;align-self:stretch}
+.tb-btn{width:32px;height:28px;display:grid;place-items:center;border:0;background:none;color:var(--text-2);
+  border-radius:6px;cursor:pointer;transition:background var(--dur-fast),color var(--dur-fast)}
+.tb-btn:hover{background:var(--surface-hover);color:var(--text-1)}
+.caption{display:flex;height:32px}
+.caption span{width:46px;height:32px;display:grid;place-items:center;color:var(--text-2)}
+.caption span:hover{background:var(--surface-hover)}
+.caption span.close:hover{background:#C42B1C;color:#fff}
+.caption svg{width:10px;height:10px}
+
+/* source row */
+.source{display:flex;align-items:center;gap:var(--sp-2);padding:0 var(--sp-4)}
+.select-btn{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px 0 9px;min-width:0;flex:0 1 auto;max-width:300px;
+  background:var(--surface-raised);border:1px solid var(--hairline);border-radius:var(--r-control);
+  color:var(--text-1);font:500 var(--fs-body)/1 var(--font-ui);cursor:pointer;transition:background var(--dur-fast)}
+.select-btn:hover{background:var(--surface-hover)}
+.select-btn .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.select-btn .ico{width:15px;height:15px;color:var(--text-2);flex:none}
+.select-btn .chev{width:14px;height:14px;color:var(--text-3);margin-left:auto;flex:none}
+.status-pill{display:inline-flex;align-items:center;gap:5px;font:500 var(--fs-caption)/1 var(--font-ui);color:var(--text-2);flex:none}
+.status-pill i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.status-pill.silent i{background:var(--text-3)}
+.status-pill.none i{background:transparent;border:1px solid var(--text-3)}
+.spacer{flex:1}
+.seg{display:inline-flex;padding:2px;background:var(--surface-sunken);border:1px solid var(--hairline);border-radius:var(--r-control);position:relative}
+.seg button{position:relative;z-index:1;border:0;background:none;color:var(--text-2);font:600 var(--fs-caption)/1 var(--font-ui);
+  letter-spacing:.06em;padding:0 12px;height:24px;border-radius:5px;cursor:pointer;transition:color var(--dur-base) var(--ease-out)}
+.seg button[aria-checked="true"]{color:var(--accent-ink)}
+.seg .thumb{position:absolute;top:2px;bottom:2px;left:2px;border-radius:5px;background:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-mark);
+  transition:transform var(--dur-base) var(--ease-spring),width var(--dur-base) var(--ease-spring)}
+.seg[aria-disabled="true"]{opacity:.5;pointer-events:none}
+
+/* canvas */
+.canvas-wrap{margin:0 var(--sp-4);position:relative;border-radius:var(--r-panel);background:var(--surface-sunken);
+  border:1px solid var(--hairline);overflow:hidden;display:grid;grid-template-columns:1fr 34px}
+.canvas-wrap canvas{width:100%;height:100%;display:block}
+.meters{display:flex;gap:4px;justify-content:center;padding:12px 0;border-left:1px solid var(--hairline)}
+.meter{width:6px;border-radius:3px;background:var(--surface-raised);position:relative;overflow:hidden}
+.meter .fill{position:absolute;left:0;right:0;bottom:0;height:0%;
+  background:linear-gradient(to top,var(--meter-lo) 0%,var(--meter-lo) 65%,var(--meter-mid) 82%,var(--meter-hi) 100%);
+  background-size:100% var(--mh,100px);background-position:bottom}
+.meter .peak{position:absolute;left:0;right:0;height:2px;background:var(--text-1);opacity:.7;bottom:0}
+.canvas-label{position:absolute;left:12px;top:10px;font:500 var(--fs-caption)/1 var(--font-ui);color:var(--text-3);
+  letter-spacing:.04em;display:flex;align-items:center;gap:6px;z-index:2}
+.canvas-label .rec-dot{width:7px;height:7px;border-radius:50%;background:var(--rec);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* overlays inside canvas */
+.overlay{position:absolute;inset:0;z-index:var(--z-overlay);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:var(--sp-4) var(--sp-5);gap:var(--sp-2);background:var(--surface-sunken);
+  opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.overlay.on{opacity:1;pointer-events:auto;transform:none}
+.overlay .big-ico{width:28px;height:28px;color:var(--text-3);margin-bottom:2px}
+.overlay .big-ico.warn{color:var(--warn)}
+.overlay h3{margin:0;font:600 var(--fs-title)/1.25 var(--font-ui);letter-spacing:-.01em}
+.overlay p{margin:0;font:400 var(--fs-label)/1.5 var(--font-ui);color:var(--text-2);max-width:360px}
+.overlay .actions{display:flex;gap:var(--sp-2);margin-top:var(--sp-2);flex-wrap:wrap;justify-content:center}
+.overlay.error{align-items:flex-start;text-align:left;justify-content:flex-start;padding-top:var(--sp-4)}
+.overlay.error .head{display:flex;gap:10px;align-items:flex-start}
+.overlay.error .head .big-ico{width:20px;height:20px;flex:none;margin-top:1px}
+.details{display:none;width:100%;margin-top:var(--sp-2);background:var(--surface-base);border:1px solid var(--hairline);
+  border-radius:8px;padding:8px 10px;font:400 10.5px/1.55 var(--font-mono);color:var(--text-2);max-height:84px;overflow:auto;white-space:pre}
+.details.open{display:block}
+
+/* buttons */
+.btn{height:28px;padding:0 12px;border-radius:var(--r-control);border:1px solid var(--hairline-strong);background:var(--surface-raised);
+  color:var(--text-1);font:500 var(--fs-label)/1 var(--font-ui);cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:background var(--dur-fast),transform var(--dur-fast)}
+.btn:hover{background:var(--surface-hover)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:none;border-color:transparent;color:var(--text-2)}
+.btn.ghost:hover{background:var(--surface-hover);color:var(--text-1)}
+.btn.danger{color:var(--err)}
+.btn svg{width:14px;height:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.link{background:none;border:0;padding:0;color:var(--accent-text);font:500 var(--fs-label)/1 var(--font-ui);cursor:pointer}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* progress */
+.progress{width:min(300px,80%);height:4px;border-radius:2px;background:var(--surface-raised);overflow:hidden;margin-top:var(--sp-2)}
+.progress i{display:block;height:100%;width:0;background:var(--accent-mark);border-radius:2px;transition:width 120ms linear}
+.prog-meta{font:500 var(--fs-caption)/1 var(--font-mono);color:var(--text-2);font-variant-numeric:tabular-nums}
+
+/* transport */
+.transport{display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-4)}
+.rec-btn{width:48px;height:48px;border-radius:50%;flex:none;border:1px solid var(--hairline-strong);background:var(--surface-raised);
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast)}
+.rec-btn:hover{background:var(--surface-hover)}
+.rec-btn:active{transform:scale(.94)}
+.rec-btn .core{width:20px;height:20px;border-radius:50%;background:var(--rec);
+  transition:border-radius var(--dur-base) var(--ease-spring),width var(--dur-base) var(--ease-spring),height var(--dur-base) var(--ease-spring)}
+.rec-btn.recording .core{width:16px;height:16px;border-radius:4px}
+.rec-btn[disabled]{cursor:default}
+.rec-btn[disabled] .core{background:var(--text-3);opacity:.6}
+.rec-btn[disabled]:hover{background:var(--surface-raised)}
+.timer-block{display:flex;flex-direction:column;gap:5px;min-width:0}
+.timer{font:500 var(--fs-timer)/1 var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--text-1);transition:color var(--dur-base)}
+.timer.idle{color:var(--text-3)}
+.spec{font:400 var(--fs-caption)/1 var(--font-ui);color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dest{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0}
+.dest .path{font:500 var(--fs-caption)/1 var(--font-ui);color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+
+/* footer */
+.footer{display:flex;align-items:center;gap:8px;padding:0 var(--sp-4);border-top:1px solid var(--hairline);
+  font:400 var(--fs-caption)/1 var(--font-ui);color:var(--text-2);min-width:0}
+.footer .file{font-family:var(--font-mono);line-height:1.5;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.footer .meta{white-space:nowrap;color:var(--text-3)}
+.footer .push{margin-left:auto;flex:none}
+.footer .kbd-hint{margin-left:auto;color:var(--text-3)}
+
+/* popover */
+.popover{position:absolute;z-index:var(--z-popover);top:76px;left:16px;width:260px;background:var(--surface-raised);
+  border:1px solid var(--hairline-strong);border-radius:10px;box-shadow:var(--shadow-pop);padding:4px;
+  opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;pointer-events:none;
+  transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-base) var(--ease-spring)}
+.popover.on{opacity:1;transform:none;pointer-events:auto}
+.popover .opt{display:flex;align-items:center;gap:8px;width:100%;padding:8px;border:0;background:none;border-radius:6px;
+  color:var(--text-1);font:500 var(--fs-body)/1 var(--font-ui);cursor:pointer;text-align:left}
+.popover .opt:hover,.popover .opt:focus-visible{background:var(--surface-hover)}
+.popover .opt .tick{width:14px;height:14px;color:var(--accent-text);visibility:hidden}
+.popover .opt[aria-selected="true"] .tick{visibility:visible}
+.popover .opt .status-pill{margin-left:auto}
+.popover .foot{border-top:1px solid var(--hairline);margin:4px -4px -4px;padding:8px 12px;font:400 var(--fs-caption)/1.4 var(--font-ui);color:var(--text-3)}
+
+/* sheets (settings, shortcuts) */
+.scrim{position:absolute;inset:0;background:var(--sheet-scrim);z-index:var(--z-sheet);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-out)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;z-index:calc(var(--z-sheet) + 1);left:0;right:0;bottom:0;top:32px;background:var(--sheet);
+  backdrop-filter:blur(18px) saturate(140%);border-top:1px solid var(--hairline-strong);border-radius:12px 12px 0 0;
+  display:flex;flex-direction:column;transform:translateY(100%);transition:transform var(--dur-slow) var(--ease-spring)}
+.sheet.on{transform:none}
+.sheet-head{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--hairline)}
+.sheet-head h2{margin:0;font:600 var(--fs-title)/1 var(--font-ui);letter-spacing:-.01em}
+.sheet-head .push{margin-left:auto}
+.sheet-body{overflow:auto;padding:4px 16px 20px}
+.group-h{display:flex;align-items:baseline;margin:16px 4px 6px;font:600 var(--fs-caption)/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.group-h .link{margin-left:auto;font-size:var(--fs-caption);text-transform:none;letter-spacing:0;font-weight:500}
+.group{background:var(--surface-base);border:1px solid var(--hairline);border-radius:10px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:52px}
+.row + .row{border-top:1px solid var(--hairline)}
+.row .txt{flex:1;min-width:0}
+.row .t{font:500 var(--fs-body)/1.3 var(--font-ui);color:var(--text-1)}
+.row .d{font:400 var(--fs-caption)/1.45 var(--font-ui);color:var(--text-2);margin-top:2px}
+.row .d.mono{font-family:var(--font-mono);color:var(--text-3)}
+.row .reset{opacity:0;width:24px;height:24px;border:0;background:none;color:var(--text-3);border-radius:5px;cursor:pointer;display:grid;place-items:center;transition:opacity var(--dur-fast)}
+.row.changed .reset{opacity:1}
+.row .reset:hover{background:var(--surface-hover);color:var(--text-1)}
+.row .reset svg{width:13px;height:13px}
+.ctl-select{height:28px;padding:0 26px 0 10px;border-radius:var(--r-control);border:1px solid var(--hairline-strong);background:var(--surface-raised);
+  color:var(--text-1);font:500 var(--fs-label)/1 var(--font-ui);appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center}
+.ctl-text{height:28px;width:170px;padding:0 10px;border-radius:var(--r-control);border:1px solid var(--hairline-strong);background:var(--surface-sunken);
+  color:var(--text-1);font:400 var(--fs-label)/1 var(--font-mono)}
+.toggle{width:36px;height:22px;border-radius:11px;border:0;background:var(--surface-hover);position:relative;cursor:pointer;flex:none;transition:background var(--dur-base) var(--ease-out)}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform var(--dur-base) var(--ease-spring)}
+.toggle[aria-checked="true"]{background:var(--accent-mark)}
+.toggle[aria-checked="true"]::after{transform:translateX(14px)}
+.swatches{display:flex;gap:8px}
+.swatch{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--hairline-strong)}
+.swatch[aria-checked="true"]{border-color:var(--window);box-shadow:0 0 0 2px var(--text-1)}
+.icon-prev{width:32px;height:32px;border-radius:8px;background:var(--surface-sunken);border:1px solid var(--hairline);display:grid;place-items:center;flex:none}
+.icon-prev svg{width:20px;height:20px;color:var(--accent)}
+.adv{display:none}
+.adv.open{display:block}
+.warn-note{font:400 var(--fs-caption)/1.45 var(--font-ui);color:var(--text-2);padding:2px 4px 0}
+.field-err{color:var(--err);font:500 var(--fs-caption)/1.4 var(--font-ui);margin-top:3px;display:none}
+.row.invalid .field-err{display:block}
+.row.invalid .ctl-text{border-color:var(--err)}
+
+.kbd-list{display:grid;grid-template-columns:1fr auto;gap:0;margin-top:8px}
+.kbd-list div{padding:9px 4px;border-bottom:1px solid var(--hairline);font:400 var(--fs-body)/1.2 var(--font-ui);color:var(--text-1)}
+.kbd-list div:nth-child(even){text-align:right}
+kbd{font:500 11px/1 var(--font-mono);padding:3px 6px;border-radius:5px;background:var(--surface-raised);border:1px solid var(--hairline-strong);
+  border-bottom-width:2px;color:var(--text-1);margin-left:3px}
+
+/* toast */
+.toast{position:absolute;z-index:var(--z-toast);left:50%;bottom:112px;transform:translate(-50%,8px);opacity:0;pointer-events:none;
+  background:var(--surface-raised);border:1px solid var(--hairline-strong);box-shadow:var(--shadow-pop);border-radius:var(--r-pill);
+  padding:7px 12px 7px 10px;display:flex;gap:7px;align-items:center;font:500 var(--fs-label)/1 var(--font-ui);white-space:nowrap;
+  transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:14px;height:14px;color:var(--ok)}
+
+/* splash (separate frameless window in the app) */
+.splash{position:absolute;inset:0;z-index:50;background:var(--window);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity var(--dur-slow) var(--ease-out)}
+.splash.gone{opacity:0;pointer-events:none}
+.reels{display:flex;gap:10px}
+.reel{width:44px;height:44px;color:var(--accent);opacity:0;transform:scale(.6) rotate(-90deg)}
+.splash.play .reel{animation:reelIn 520ms var(--ease-spring) forwards, spin 2.4s linear 520ms infinite}
+.splash.play .reel:nth-child(2){animation-delay:90ms,610ms}
+@keyframes reelIn{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.wordmark{display:flex;gap:.22em;font:700 22px/1 var(--font-ui);letter-spacing:.02em}
+.wordmark span{opacity:0;transform:translateY(6px)}
+.splash.play .wordmark span{animation:rise 360ms var(--ease-out) forwards}
+.splash.play .wordmark span:nth-child(1){animation-delay:260ms}
+.splash.play .wordmark span:nth-child(2){animation-delay:300ms}
+.splash.play .wordmark span:nth-child(3){animation-delay:340ms}
+.splash.play .wordmark span:nth-child(4){animation-delay:380ms}
+@keyframes rise{to{opacity:1;transform:none}}
+.splash .sbar{width:180px;height:3px;border-radius:2px;background:var(--surface-raised);overflow:hidden;opacity:0}
+.splash.play .sbar{animation:rise 300ms var(--ease-out) 460ms forwards}
+.splash .sbar i{display:block;height:100%;width:0;background:var(--accent);transition:width 380ms var(--ease-out)}
+.splash .sstatus{font:400 var(--fs-caption)/1 var(--font-ui);color:var(--text-2);height:12px;opacity:0}
+.splash.play .sstatus{animation:rise 300ms var(--ease-out) 500ms forwards}
+.splash .serr{display:none;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:340px}
+.splash.failed .serr{display:flex}
+.splash.failed .sbar,.splash.failed .sstatus{display:none}
+.splash .serr h3{margin:0;font:600 var(--fs-title)/1.3 var(--font-ui)}
+.splash .serr p{margin:0;font:400 var(--fs-label)/1.5 var(--font-ui);color:var(--text-2)}
+
+/* focus */
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent-mark);outline-offset:2px;border-radius:6px}
+.rec-btn:focus-visible{border-radius:50%}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:1ms !important;animation-duration:1ms !important;animation-iteration-count:1 !important}
+  .canvas-label .rec-dot{animation:none}
+}
+</style>
+</head>
+<body data-theme="graphite" data-accent="amber">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4.6v3.6M18.4 15.7l-3.1-1.8M5.6 15.7l3.1-1.8"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-kbd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+  </defs>
+</svg>
+
+<nav class="mock-bar" aria-label="Mockup state switcher (not part of the app)">
+  <b>TAPE MOCKUP</b>
+  <button data-go="splash">Splash</button>
+  <button data-go="splash-fail">Splash error</button>
+  <span class="sep"></span>
+  <button data-go="empty">No browser</button>
+  <button data-go="ready">Ready</button>
+  <button data-go="silent">Silent</button>
+  <button data-go="recording">Recording</button>
+  <button data-go="encoding">Encoding MP3</button>
+  <button data-go="saved">Saved</button>
+  <span class="sep"></span>
+  <button data-go="err-closed">Error: browser closed</button>
+  <button data-go="err-folder">Error: can't save</button>
+  <span class="sep"></span>
+  <button data-go="settings">Settings</button>
+  <button data-go="shortcuts">Shortcuts</button>
+</nav>
+
+<main class="stage">
+  <div>
+  <p class="mock-note">Design proof, not app code. Drag the bottom-right corner to resize (min 440 × 320). Everything inside the window is clickable; keyboard works too — press <kbd>?</kbd>.</p>
+
+  <div class="win" id="win" role="application" aria-label="TAPE">
+    <!-- Titlebar: hidden titlebar + native Windows caption overlay in Electron -->
+    <div class="titlebar">
+      <svg class="mark"><use href="#i-reel"/></svg>
+      <span class="name">TAPE</span>
+      <div class="drag"></div>
+      <button class="tb-btn" id="btnKeys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg width="16" height="16"><use href="#i-kbd"/></svg></button>
+      <button class="tb-btn" id="btnSettings" title="Settings (Ctrl+,)" aria-label="Settings"><svg width="16" height="16"><use href="#i-sliders"/></svg></button>
+      <div class="caption" aria-hidden="true">
+        <span><svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg></span>
+        <span><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></span>
+        <span class="close"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></span>
+      </div>
+    </div>
+
+    <!-- Source row -->
+    <div class="source">
+      <button class="select-btn" id="srcBtn" aria-haspopup="listbox" aria-expanded="false" title="Browser to record (B)">
+        <svg class="ico"><use href="#i-globe"/></svg>
+        <span class="lbl" id="srcName">Google Chrome</span>
+        <span class="status-pill" id="srcStatus"><i></i><span>Playing</span></span>
+        <svg class="chev"><use href="#i-chev"/></svg>
+      </button>
+      <div class="spacer"></div>
+      <div class="seg" role="radiogroup" aria-label="Format (M)" id="fmtSeg">
+        <span class="thumb" id="fmtThumb"></span>
+        <button role="radio" aria-checked="true" data-fmt="wav">WAV</button>
+        <button role="radio" aria-checked="false" data-fmt="mp3">MP3</button>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="canvas-label" id="canvasLabel">LISTENING · NOT RECORDING</div>
+      <canvas id="wave"></canvas>
+      <div class="meters" aria-label="Level meters"><div class="meter"><div class="fill" id="mL"></div><div class="peak" id="pL"></div></div><div class="meter"><div class="fill" id="mR"></div><div class="peak" id="pR"></div></div></div>
+
+      <!-- Empty: no browser -->
+      <div class="overlay" id="ovEmpty">
+        <svg class="big-ico"><use href="#i-globe"/></svg>
+        <h3>No browser is open</h3>
+        <p>Open Chrome and play something. TAPE records only what the browser plays — nothing else on your PC.</p>
+        <div class="actions"><button class="btn primary" id="openChrome">Open Chrome</button></div>
+      </div>
+
+      <!-- Encoding -->
+      <div class="overlay" id="ovEncode">
+        <h3>Encoding MP3</h3>
+        <p id="encName">TAPE_2026-11-18_1012.mp3</p>
+        <div class="progress"><i id="encBar"></i></div>
+        <div class="prog-meta" id="encMeta">0:00 of 3:41 · 0%</div>
+        <div class="actions"><button class="btn ghost" id="encCancel">Cancel — keep the WAV instead</button></div>
+      </div>
+
+      <!-- Error: browser closed -->
+      <div class="overlay error" id="ovErrClosed" role="alert">
+        <div class="head"><svg class="big-ico warn"><use href="#i-alert"/></svg>
+          <div><h3>Chrome closed while recording</h3>
+          <p>TAPE stopped and saved the 2:14 it captured to <b style="font-weight:600;color:var(--text-1)">TAPE_2026-11-18_0952.wav</b>. Nothing was lost.</p></div></div>
+        <div class="actions"><button class="btn primary" data-reveal>Show in folder</button><button class="btn ghost" data-details="dClosed">Show details</button></div>
+        <div class="details" id="dClosed">2026-11-18 09:54:31 | WARNING | capture.on_source_exit:212 | 7f3a | target pid 14820 (chrome.exe) exited
+2026-11-18 09:54:31 | INFO    | capture.stop:188 | 7f3a | reason=source_exit captured=134.2s frames=6441600
+2026-11-18 09:54:31 | INFO    | sink.wav.close:77 | 7f3a | wrote 25.77 MB -> Desktop\sounds\TAPE_2026-11-18_0952.wav</div>
+      </div>
+
+      <!-- Error: can't save -->
+      <div class="overlay error" id="ovErrFolder" role="alert">
+        <div class="head"><svg class="big-ico warn"><use href="#i-alert"/></svg>
+          <div><h3>Can't save to Desktop\sounds</h3>
+          <p>Windows says the folder is read-only. Your recording is safe in a temporary file — pick another folder, or fix the folder's permissions and try again.</p></div></div>
+        <div class="actions"><button class="btn primary" id="chooseFolder">Choose folder…</button><button class="btn" id="retrySave">Try again</button><button class="btn ghost" data-details="dFolder">Show details</button></div>
+        <div class="details" id="dFolder">2026-11-18 10:12:44 | ERROR | sink.finalize:131 | 7f3a | move failed: UnauthorizedAccessException
+  src=C:\Users\grant\AppData\Local\TAPE\tmp\rec_7f3a.wav (42.41 MB)
+  dst=C:\Users\grant\Desktop\sounds\TAPE_2026-11-18_1012.wav
+  dir.attributes=ReadOnly, Directory  temp kept=true</div>
+      </div>
+    </div>
+
+    <!-- Transport -->
+    <div class="transport">
+      <button class="rec-btn" id="recBtn" aria-label="Record (Space)" title="Record (Space)"><span class="core"></span></button>
+      <div class="timer-block">
+        <div class="timer idle" id="timer">00:00:00</div>
+        <div class="spec" id="spec">48 kHz · 16-bit stereo · about 11.5 MB per minute</div>
+      </div>
+      <div class="dest">
+        <span class="path" id="destPath" title="C:\Users\grant\Desktop\sounds">Desktop\sounds</span>
+        <button class="tb-btn" id="openFolder" title="Open output folder (Ctrl+O)" aria-label="Open output folder"><svg width="16" height="16"><use href="#i-folder"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer" id="footer">
+      <span>Recordings save to Desktop\sounds</span>
+      <span class="kbd-hint">Press <kbd>Space</kbd> to record</span>
+    </div>
+
+    <!-- Browser popover -->
+    <div class="popover" id="srcPop" role="listbox" aria-label="Browser to record">
+      <button class="opt" role="option" aria-selected="true" data-src="Google Chrome" data-state="playing"><svg class="tick"><use href="#i-check"/></svg>Google Chrome<span class="status-pill"><i></i>Playing</span></button>
+      <button class="opt" role="option" aria-selected="false" data-src="Microsoft Edge" data-state="silent"><svg class="tick"><use href="#i-check"/></svg>Microsoft Edge<span class="status-pill silent"><i></i>Silent</span></button>
+      <div class="foot">Only browsers that are running are listed. Close one and it drops off.</div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status"><svg><use href="#i-check"/></svg><span id="toastText">Saved</span></div>
+
+    <!-- Sheets -->
+    <div class="scrim" id="scrim"></div>
+
+    <section class="sheet" id="settings" aria-label="Settings" aria-modal="true" role="dialog">
+      <div class="sheet-head"><h2>Settings</h2><span class="push"></span><button class="tb-btn" data-close aria-label="Close settings (Esc)"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+      <div class="sheet-body">
+        <div class="group-h">General<button class="link" data-reset-section>Reset section</button></div>
+        <div class="group">
+          <div class="row"><div class="txt"><div class="t">Save recordings to</div><div class="d mono" id="setPath">C:\Users\grant\Desktop\sounds</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><button class="btn" id="changeFolder">Change…</button></div>
+          <div class="row" id="rowName"><div class="txt"><div class="t">File name</div><div class="d">Date and time fill in when you press Record. Preview: <span class="mono" id="namePrev" style="font-family:var(--font-mono)">TAPE_2026-11-18_1012.wav</span></div><div class="field-err">Use letters, numbers, dashes, underscores and {date} {time}. Windows won't allow \ / : * ? " &lt; &gt; |</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><input class="ctl-text" id="nameInput" value="TAPE_{date}_{time}" aria-label="File name pattern"></div>
+          <div class="row"><div class="txt"><div class="t">Show the file after saving</div><div class="d">Opens the folder with the new recording selected.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="false" aria-label="Show the file after saving"></button></div>
+        </div>
+
+        <div class="group-h">Recording<button class="link" data-reset-section>Reset section</button></div>
+        <div class="group">
+          <div class="row"><div class="txt"><div class="t">Browser to record</div><div class="d">Used when TAPE opens. Switch any time from the main window.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select"><option>Google Chrome</option><option>Microsoft Edge</option><option>Firefox</option><option>Brave</option><option>Opera</option></select></div>
+          <div class="row"><div class="txt"><div class="t">Starting format</div><div class="d">TAPE remembers your last choice unless you set this.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select"><option>Last used</option><option>WAV</option><option>MP3</option></select></div>
+          <div class="row"><div class="txt"><div class="t">MP3 quality</div><div class="d">Higher sounds better and makes bigger files. 320 kbps ≈ 2.4 MB per minute.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select"><option>128 kbps</option><option>192 kbps</option><option>256 kbps</option><option selected>320 kbps</option></select></div>
+          <div class="row"><div class="txt"><div class="t">WAV sample rate</div><div class="d">48 kHz matches what browsers play. 44.1 kHz is CD rate.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select"><option>44.1 kHz</option><option selected>48 kHz</option></select></div>
+          <div class="row"><div class="txt"><div class="t">WAV bit depth</div><div class="d">24-bit leaves more headroom for editing; files are 50% bigger.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select"><option selected>16-bit</option><option>24-bit</option></select></div>
+        </div>
+
+        <div class="group-h">Appearance<button class="link" data-reset-section>Reset section</button></div>
+        <div class="group">
+          <div class="row"><div class="txt"><div class="t">Theme</div><div class="d">Applies right away.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" id="themeSel"><option value="graphite">Graphite</option><option value="paper">Paper</option><option value="kammer">Kammer</option></select></div>
+          <div class="row" id="rowAccent"><div class="txt"><div class="t">Accent</div><div class="d">Used for the waveform, selection and focus. Red is reserved for recording.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button>
+            <div class="swatches" role="radiogroup" aria-label="Accent">
+              <button class="swatch" role="radio" aria-checked="true" data-acc="amber" style="background:#F2A93B" aria-label="Amber"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-acc="teal" style="background:#2BB3A3" aria-label="Teal"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-acc="ice" style="background:#5AA9F0" aria-label="Ice blue"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-acc="lime" style="background:#A6E22E" aria-label="Lime"></button>
+            </div></div>
+          <div class="row"><div class="txt"><div class="t">Text size</div><div class="d">Scales all text in TAPE.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select" id="sizeSel"><option value="1">100%</option><option value="1.1">110%</option><option value="1.25">125%</option></select></div>
+          <div class="row"><div class="icon-prev" id="iconPrev"><svg><use href="#i-reel"/></svg></div><div class="txt"><div class="t">App icon</div><div class="d">Shown on the window, taskbar and shortcut. .ico, .png or .svg.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><button class="btn">Choose…</button></div>
+        </div>
+
+        <div class="group-h">Behavior<button class="link" data-reset-section>Reset section</button></div>
+        <div class="group">
+          <div class="row"><div class="txt"><div class="t">Keep TAPE on top</div><div class="d">Stays above other windows so Stop is always in reach.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="false" aria-label="Keep TAPE on top"></button></div>
+          <div class="row"><div class="txt"><div class="t">Ask before closing during a recording</div><div class="d">If off, closing TAPE stops and saves the recording.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><button class="toggle" role="switch" aria-checked="true" aria-label="Ask before closing during a recording"></button></div>
+        </div>
+
+        <div class="group-h">Logging</div>
+        <div class="group">
+          <div class="row"><div class="txt"><div class="t">Log detail</div><div class="d">Detailed helps when something goes wrong. Logs rotate at 5 MB × 5.</div></div><button class="reset" aria-label="Reset"><svg><use href="#i-reset"/></svg></button><select class="ctl-select"><option>Errors only</option><option selected>Normal</option><option>Detailed</option></select></div>
+          <div class="row"><div class="txt"><div class="t">Logs folder</div><div class="d mono">%LOCALAPPDATA%\TAPE\logs</div></div><button class="btn" id="openLogs"><svg><use href="#i-folder"/></svg>Open</button><button class="btn" id="copyDiag"><svg><use href="#i-copy"/></svg>Copy diagnostics</button></div>
+        </div>
+
+        <div class="group-h">Advanced<button class="link" id="advToggle" aria-expanded="false">Show</button></div>
+        <div class="adv" id="adv">
+          <div class="group">
+            <div class="row"><div class="txt"><div class="t">Settings profile</div><div class="d">Save your settings to a file, or load them on another PC.</div></div><button class="btn">Import…</button><button class="btn">Export…</button></div>
+            <div class="row"><div class="txt"><div class="t">Reset everything</div><div class="d">Puts every setting back to how TAPE shipped. Recordings are not touched.</div></div><button class="btn danger" id="resetAll">Reset all…</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="shortcuts" aria-label="Keyboard shortcuts" role="dialog" aria-modal="true">
+      <div class="sheet-head"><h2>Keyboard shortcuts</h2><span class="push"></span><button class="tb-btn" data-close aria-label="Close (Esc)"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+      <div class="sheet-body">
+        <div class="kbd-list">
+          <div>Record / Stop</div><div><kbd>Space</kbd> or <kbd>R</kbd></div>
+          <div>Switch WAV / MP3</div><div><kbd>M</kbd></div>
+          <div>Choose browser</div><div><kbd>B</kbd></div>
+          <div>Open output folder</div><div><kbd>Ctrl</kbd><kbd>O</kbd></div>
+          <div>Settings</div><div><kbd>Ctrl</kbd><kbd>,</kbd></div>
+          <div>This list</div><div><kbd>?</kbd></div>
+          <div>Close sheet or menu</div><div><kbd>Esc</kbd></div>
+          <div>Move between controls</div><div><kbd>Tab</kbd> <kbd>Shift</kbd><kbd>Tab</kbd></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Splash (in the app: its own 360×240 frameless window, shown <500ms) -->
+    <div class="splash" id="splash">
+      <div class="reels"><svg class="reel"><use href="#i-reel"/></svg><svg class="reel"><use href="#i-reel"/></svg></div>
+      <div class="wordmark"><span>T</span><span>A</span><span>P</span><span>E</span></div>
+      <div class="sbar"><i id="sbar"></i></div>
+      <div class="sstatus" id="sstatus">Starting the audio helper…</div>
+      <div class="serr">
+        <svg class="big-ico warn" width="24" height="24" style="color:var(--warn)"><use href="#i-alert"/></svg>
+        <h3>The audio helper didn't start</h3>
+        <p>Windows blocked tape-capture.exe — usually antivirus. Allow it, then try again. Without it TAPE can't hear the browser.</p>
+        <div class="actions" style="display:flex;gap:8px;margin-top:4px"><button class="btn primary" id="splashRetry">Try again</button><button class="btn ghost" id="splashCopy"><svg><use href="#i-copy"/></svg>Copy diagnostics</button></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const body = document.body;
+  const S = { view:'ready', fmt:'wav', src:'Google Chrome', srcState:'playing', recording:false, t0:0, elapsed:0, lastFile:null, encTimer:null, encCancelled:false };
+
+  /* ---------- format segmented control ---------- */
+  function placeThumb(){
+    const on = $(`#fmtSeg [data-fmt="${S.fmt}"]`), th = $('#fmtThumb');
+    th.style.width = on.offsetWidth + 'px';
+    th.style.transform = `translateX(${on.offsetLeft - 2}px)`;
+  }
+  function setFmt(f){
+    if (S.recording) return;
+    S.fmt = f;
+    $$('#fmtSeg button').forEach(b => b.setAttribute('aria-checked', b.dataset.fmt === f));
+    placeThumb(); updateSpec();
+  }
+  $$('#fmtSeg button').forEach(b => b.addEventListener('click', () => setFmt(b.dataset.fmt)));
+  function updateSpec(){
+    $('#spec').textContent = S.fmt === 'wav'
+      ? '48 kHz · 16-bit stereo · about 11.5 MB per minute'
+      : 'MP3 · 320 kbps · about 2.4 MB per minute';
+    if (S.recording) return;
+    $('#namePrev').textContent = previewName();
+  }
+
+  /* ---------- time / names ---------- */
+  const pad = n => String(n).padStart(2,'0');
+  const hms = s => `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(Math.floor(s%60))}`;
+  const ms  = s => `${Math.floor(s/60)}:${pad(Math.floor(s%60))}`;
+  function previewName(){
+    const pat = $('#nameInput').value || 'TAPE_{date}_{time}';
+    return pat.replace('{date}','2026-11-18').replace('{time}','1012') + '.' + S.fmt;
+  }
+  const sizeMB = s => S.fmt === 'wav' ? (s*192000/1e6) : (s*40000/1e6);
+
+  /* ---------- waveform + meters ---------- */
+  const cv = $('#wave'), cx = cv.getContext('2d');
+  let bars = [], level = 0, peakL = 0, peakR = 0, phase = 0;
+  function sizeCanvas(){
+    const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d);
+    cx.setTransform(d,0,0,d,0,0);
+    const n = Math.floor(r.width / 4);
+    while (bars.length < n) bars.unshift(0);
+    bars = bars.slice(-n);
+  }
+  function sample(){
+    if (S.srcState !== 'playing' || S.view === 'empty') return 0;
+    phase += 0.09;
+    const env = 0.45 + 0.3*Math.sin(phase*0.37) + 0.15*Math.sin(phase*1.3);
+    return Math.max(0, Math.min(1, env * (0.55 + Math.random()*0.5)));
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = 0;
+  function frame(ts){
+    const step = reduce ? 250 : 33;
+    if (ts - last > step){
+      last = ts;
+      const v = sample(); bars.push(v); bars.shift(); level = v;
+      draw();
+      const l = Math.min(1, v*0.95 + Math.random()*0.05), r = Math.min(1, v*0.9 + Math.random()*0.08);
+      peakL = Math.max(l, peakL - 0.01); peakR = Math.max(r, peakR - 0.01);
+      const mh = $('#mL').parentElement.offsetHeight;
+      $('#mL').style.setProperty('--mh', mh+'px'); $('#mR').style.setProperty('--mh', mh+'px');
+      $('#mL').style.height = (l*100)+'%'; $('#mR').style.height = (r*100)+'%';
+      $('#pL').style.bottom = `calc(${peakL*100}% - 2px)`; $('#pR').style.bottom = `calc(${peakR*100}% - 2px)`;
+      if (S.recording){
+        S.elapsed = (performance.now() - S.t0)/1000;
+        $('#timer').textContent = hms(S.elapsed);
+        $('#spec').textContent = `${S.fmt === 'wav' ? 'WAV · 48 kHz · 16-bit' : 'MP3 · 320 kbps'} · ${sizeMB(S.elapsed).toFixed(1)} MB so far`;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  function draw(){
+    const w = cv.clientWidth, h = cv.clientHeight, mid = h/2;
+    cx.clearRect(0,0,w,h);
+    const cs = getComputedStyle(body);
+    cx.strokeStyle = cs.getPropertyValue('--hairline'); cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(0, mid+.5); cx.lineTo(w, mid+.5); cx.stroke();
+    cx.fillStyle = S.recording ? cs.getPropertyValue('--accent-mark').trim() : cs.getPropertyValue('--wave-idle').trim();
+    const bw = 2, gap = 2, maxH = h*0.36;
+    bars.forEach((v,i) => {
+      const bh = Math.max(1, v*maxH);
+      cx.beginPath();
+      if (cx.roundRect) cx.roundRect(i*(bw+gap), mid-bh, bw, bh*2, 1); else cx.rect(i*(bw+gap), mid-bh, bw, bh*2);
+      cx.fill();
+    });
+  }
+  new ResizeObserver(() => { sizeCanvas(); draw(); placeThumb(); }).observe($('#canvasWrap'));
+
+  /* ---------- overlays & label ---------- */
+  function overlay(id){ $$('.overlay').forEach(o => o.classList.toggle('on', o.id === id)); }
+  function label(){
+    const L = $('#canvasLabel');
+    if (S.recording) L.innerHTML = `<span class="rec-dot"></span>RECORDING ${S.src.toUpperCase()}`;
+    else if (S.srcState === 'silent') L.textContent = `${S.src.toUpperCase()} IS OPEN BUT SILENT · RECORDING STILL WORKS`;
+    else L.textContent = 'LISTENING · NOT RECORDING';
+  }
+  function setSource(name, state){
+    S.src = name; S.srcState = state;
+    $('#srcName').textContent = name;
+    const p = $('#srcStatus'); p.className = 'status-pill' + (state==='silent'?' silent':state==='none'?' none':'');
+    p.querySelector('span').textContent = state==='playing'?'Playing':state==='silent'?'Silent':'Not running';
+    $$('#srcPop .opt').forEach(o => o.setAttribute('aria-selected', o.dataset.src === name));
+    label();
+  }
+  function setFooter(){
+    const f = $('#footer');
+    if (S.lastFile){
+      f.innerHTML = `<span>Last</span><span class="file" title="${S.lastFile.name}">${S.lastFile.name}</span><span class="meta">· ${S.lastFile.dur} · ${S.lastFile.size}</span><button class="link push" data-reveal>Show in folder</button>`;
+    } else {
+      f.innerHTML = S.view === 'empty'
+        ? `<span>Recordings save to Desktop\\sounds</span><span class="kbd-hint">Open a browser to start</span>`
+        : `<span>Recordings save to Desktop\\sounds</span><span class="kbd-hint">Press <kbd>Space</kbd> to record</span>`;
+    }
+  }
+
+  /* ---------- record / stop ---------- */
+  function startRec(){
+    if (S.view === 'empty') return;
+    closeSheets(); closePop();
+    S.recording = true; S.t0 = performance.now(); S.elapsed = 0;
+    $('#recBtn').classList.add('recording'); $('#recBtn').setAttribute('aria-label','Stop (Space)'); $('#recBtn').title = 'Stop (Space)';
+    $('#timer').classList.remove('idle');
+    $('#fmtSeg').setAttribute('aria-disabled','true'); $('#srcBtn').disabled = true;
+    S.view = 'recording'; label(); overlay(null); markBar('recording');
+  }
+  function stopRec(){
+    S.recording = false;
+    $('#recBtn').classList.remove('recording'); $('#recBtn').setAttribute('aria-label','Record (Space)'); $('#recBtn').title = 'Record (Space)';
+    $('#fmtSeg').removeAttribute('aria-disabled'); $('#srcBtn').disabled = false;
+    const dur = Math.max(S.elapsed, 1);
+    if (S.fmt === 'mp3') encode(dur); else finish(dur, 'wav');
+  }
+  function finish(dur, ext){
+    const name = `TAPE_2026-11-18_1012.${ext}`;
+    S.lastFile = { name, dur: ms(dur), size: `${(ext==='wav'? dur*192000 : dur*40000)/1e6 >= 10 ? ((ext==='wav'? dur*192000 : dur*40000)/1e6).toFixed(0) : ((ext==='wav'? dur*192000 : dur*40000)/1e6).toFixed(1)} MB` };
+    S.view = 'saved'; overlay(null); label(); setFooter(); updateSpec();
+    $('#timer').classList.add('idle');
+    toast(`Saved ${name}`); markBar('saved');
+  }
+  function encode(dur){
+    S.view = 'encoding'; S.encCancelled = false; markBar('encoding');
+    $('#encName').textContent = 'TAPE_2026-11-18_1012.mp3';
+    overlay('ovEncode'); $('#recBtn').disabled = true;
+    let p = 0; clearInterval(S.encTimer);
+    S.encTimer = setInterval(() => {
+      p = Math.min(100, p + 2.5);
+      $('#encBar').style.width = p + '%';
+      $('#encMeta').textContent = `${ms(dur*p/100)} of ${ms(dur)} · ${Math.round(p)}%`;
+      if (p >= 100){ clearInterval(S.encTimer); $('#recBtn').disabled = false; finish(dur, 'mp3'); }
+    }, 60);
+    S._encDur = dur;
+  }
+  $('#encCancel').addEventListener('click', () => { clearInterval(S.encTimer); $('#recBtn').disabled = false; finish(S._encDur || 221, 'wav'); });
+  $('#recBtn').addEventListener('click', () => S.recording ? stopRec() : startRec());
+
+  /* ---------- popover ---------- */
+  function openPop(){ if (S.recording) return; $('#srcPop').classList.add('on'); $('#srcBtn').setAttribute('aria-expanded','true'); $('#srcPop .opt[aria-selected="true"]').focus(); }
+  function closePop(){ $('#srcPop').classList.remove('on'); $('#srcBtn').setAttribute('aria-expanded','false'); }
+  $('#srcBtn').addEventListener('click', e => { e.stopPropagation(); $('#srcPop').classList.contains('on') ? closePop() : openPop(); });
+  $$('#srcPop .opt').forEach(o => o.addEventListener('click', () => { setSource(o.dataset.src, o.dataset.state); S.view = o.dataset.state==='silent'?'silent':'ready'; closePop(); $('#srcBtn').focus(); }));
+  $('#srcPop').addEventListener('keydown', e => {
+    const opts = $$('#srcPop .opt'), i = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown'){ e.preventDefault(); opts[(i+1)%opts.length].focus(); }
+    if (e.key === 'ArrowUp'){ e.preventDefault(); opts[(i-1+opts.length)%opts.length].focus(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#srcPop')) closePop(); });
+
+  /* ---------- sheets ---------- */
+  let returnFocus = null;
+  function openSheet(id){ closePop(); returnFocus = document.activeElement; $('#scrim').classList.add('on'); $('#'+id).classList.add('on'); setTimeout(() => $(`#${id} [data-close]`).focus(), 60); }
+  function closeSheets(){ const was = $$('.sheet.on').length; $$('.sheet').forEach(s => s.classList.remove('on')); $('#scrim').classList.remove('on'); if (was && returnFocus) returnFocus.focus(); }
+  $('#btnSettings').addEventListener('click', () => openSheet('settings'));
+  $('#btnKeys').addEventListener('click', () => openSheet('shortcuts'));
+  $$('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
+  $('#scrim').addEventListener('click', closeSheets);
+
+  /* settings: live controls */
+  const markChanged = el => el.closest('.row')?.classList.add('changed');
+  $('#themeSel').addEventListener('change', e => { body.dataset.theme = e.target.value; markChanged(e.target); draw(); });
+  $('#sizeSel').addEventListener('change', e => { document.documentElement.style.setProperty('--text-scale', e.target.value); markChanged(e.target); setTimeout(placeThumb, 30); });
+  $$('.swatch').forEach(s => s.addEventListener('click', () => {
+    body.dataset.accent = s.dataset.acc;
+    $$('.swatch').forEach(x => x.setAttribute('aria-checked', x === s)); markChanged(s); draw();
+  }));
+  $$('.toggle').forEach(t => t.addEventListener('click', () => { t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true'); markChanged(t); }));
+  $$('.sheet select:not(#themeSel):not(#sizeSel)').forEach(s => s.addEventListener('change', () => markChanged(s)));
+  $('#nameInput').addEventListener('input', e => {
+    const bad = /[\\/:*?"<>|]/.test(e.target.value) || !e.target.value.trim();
+    $('#rowName').classList.toggle('invalid', bad); markChanged(e.target);
+    if (!bad) $('#namePrev').textContent = previewName();
+  });
+  $$('.row .reset').forEach(r => r.addEventListener('click', () => {
+    const row = r.closest('.row'); row.classList.remove('changed','invalid');
+    if (row.querySelector('#themeSel')){ $('#themeSel').value='graphite'; body.dataset.theme='graphite'; }
+    if (row.querySelector('#sizeSel')){ $('#sizeSel').value='1'; document.documentElement.style.setProperty('--text-scale',1); }
+    if (row.id === 'rowAccent'){ body.dataset.accent='amber'; $$('.swatch').forEach(x => x.setAttribute('aria-checked', x.dataset.acc==='amber')); }
+    if (row.id === 'rowName'){ $('#nameInput').value='TAPE_{date}_{time}'; $('#namePrev').textContent = previewName(); }
+    draw(); setTimeout(placeThumb, 30);
+  }));
+  $$('[data-reset-section]').forEach(b => b.addEventListener('click', () => {
+    let el = b.parentElement.nextElementSibling; el.querySelectorAll('.row.changed .reset').forEach(r => r.click());
+  }));
+  $('#advToggle').addEventListener('click', e => { const o = $('#adv').classList.toggle('open'); e.target.textContent = o ? 'Hide' : 'Show'; e.target.setAttribute('aria-expanded', o); });
+  $('#resetAll').addEventListener('click', () => { $$('.row.changed .reset').forEach(r => r.click()); toast('All settings reset'); });
+  $('#copyDiag').addEventListener('click', () => toast('Diagnostics copied — last 200 log lines'));
+  $('#openLogs').addEventListener('click', () => toast('Opened logs folder'));
+  $('#changeFolder').addEventListener('click', () => toast('Folder picker opens here'));
+
+  /* misc actions */
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-reveal]')) toast('Opened Desktop\\sounds');
+    const d = e.target.closest('[data-details]');
+    if (d){ const el = $('#'+d.dataset.details); const o = el.classList.toggle('open'); d.textContent = o ? 'Hide details' : 'Show details'; }
+  });
+  $('#openFolder').addEventListener('click', () => toast('Opened Desktop\\sounds'));
+  $('#openChrome').addEventListener('click', () => go('ready'));
+  $('#chooseFolder').addEventListener('click', () => toast('Folder picker opens here'));
+  $('#retrySave').addEventListener('click', () => finish(221, S.fmt));
+
+  /* toast */
+  let tt;
+  function toast(msg){ $('#toastText').textContent = msg; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 2400); }
+
+  /* ---------- splash ---------- */
+  function splash(fail){
+    const sp = $('#splash'); sp.className = 'splash'; void sp.offsetWidth; sp.classList.add('play');
+    $('#sbar').style.width = '0';
+    const steps = [['Starting the audio helper…',34],['Finding browsers…',70],['Loading settings…',100]];
+    let i = 0;
+    const tick = () => {
+      if (fail && i === 1){ sp.classList.add('failed'); return; }
+      if (i >= steps.length){ setTimeout(() => { sp.classList.add('gone'); }, 260); return; }
+      $('#sstatus').textContent = steps[i][0]; $('#sbar').style.width = steps[i][1] + '%'; i++;
+      setTimeout(tick, 520);
+    };
+    setTimeout(tick, 480);
+  }
+  $('#splashRetry').addEventListener('click', () => splash(false));
+  $('#splashCopy').addEventListener('click', () => toast('Diagnostics copied'));
+
+  /* ---------- state switcher ---------- */
+  function markBar(v){ $$('.mock-bar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === v)); }
+  function reset(){
+    clearInterval(S.encTimer); closeSheets(); closePop();
+    S.recording = false; $('#recBtn').classList.remove('recording'); $('#recBtn').disabled = false;
+    $('#fmtSeg').removeAttribute('aria-disabled'); $('#srcBtn').disabled = false;
+    $('#timer').textContent = '00:00:00'; $('#timer').classList.add('idle');
+    $('#splash').className = 'splash gone'; $$('.details').forEach(d => d.classList.remove('open'));
+    $$('[data-details]').forEach(b => b.textContent = 'Show details');
+    updateSpec();
+  }
+  function prefill(){ phase = Math.random()*40; for (let i=0;i<bars.length;i++){ bars[i] = (S.srcState==='playing') ? sample() : 0; } }
+  function go(v){
+    reset(); S.view = v; markBar(v);
+    switch(v){
+      case 'splash': splash(false); setSource('Google Chrome','playing'); S.view='ready'; overlay(null); break;
+      case 'splash-fail': splash(true); break;
+      case 'empty': setSource('No browser running','none'); overlay('ovEmpty'); $('#recBtn').disabled = true; $('#recBtn').title='Open a browser first'; S.lastFile=null; break;
+      case 'ready': setSource('Google Chrome','playing'); overlay(null); break;
+      case 'silent': setSource('Microsoft Edge','silent'); overlay(null); break;
+      case 'recording': setSource('Google Chrome','playing'); overlay(null); S.view='ready'; startRec(); S.t0 = performance.now() - 221000; break;
+      case 'encoding': setSource('Google Chrome','playing'); setFmt('mp3'); S.elapsed = 221; encode(221); break;
+      case 'saved': setSource('Google Chrome','playing'); setFmt('mp3'); finish(221,'mp3'); break;
+      case 'err-closed': setSource('Google Chrome','none'); overlay('ovErrClosed'); S.lastFile = {name:'TAPE_2026-11-18_0952.wav',dur:'2:14',size:'26 MB'}; break;
+      case 'err-folder': setSource('Google Chrome','playing'); overlay('ovErrFolder'); break;
+      case 'settings': setSource('Google Chrome','playing'); overlay(null); openSheet('settings'); break;
+      case 'shortcuts': setSource('Google Chrome','playing'); overlay(null); openSheet('shortcuts'); break;
+    }
+    prefill(); setFooter(); label();
+  }
+  $$('.mock-bar button').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener('keydown', e => {
+    const typing = e.target.matches('input, select, textarea');
+    if (e.key === 'Escape'){ closePop(); closeSheets(); return; }
+    if (e.ctrlKey && e.key === ','){ e.preventDefault(); openSheet('settings'); return; }
+    if (e.ctrlKey && (e.key === 'o' || e.key === 'O')){ e.preventDefault(); toast('Opened Desktop\\sounds'); return; }
+    if (typing || $$('.sheet.on').length) return;
+    if (e.key === '?'){ openSheet('shortcuts'); return; }
+    if ((e.key === ' ' && !e.target.matches('button')) || e.key === 'r' || e.key === 'R'){ e.preventDefault(); if (!$('#recBtn').disabled) $('#recBtn').click(); }
+    if (e.key === 'm' || e.key === 'M') setFmt(S.fmt === 'wav' ? 'mp3' : 'wav');
+    if (e.key === 'b' || e.key === 'B') openPop();
+  });
+  /* focus trap inside open sheet */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const sh = $('.sheet.on'); if (!sh) return;
+    const f = [...sh.querySelectorAll('button, select, input')].filter(x => x.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  });
+
+  /* boot */
+  sizeCanvas(); placeThumb(); setFooter(); requestAnimationFrame(frame);
+  const q = new URLSearchParams(location.search).get('state');
+  go(q || 'splash');
+})();
+</script>
+</body>
+</html>

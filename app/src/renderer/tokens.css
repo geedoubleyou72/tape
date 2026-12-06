@@ -1,0 +1,63 @@
+/* TAPE design tokens: DESIGN.md v1 + §A1 additions (wave-ink, accent-rgb, region tokens, fs-micro, fs-readout).
+   Ported verbatim from design/editor-mockup.html (approved 2026-11-18 15:12). Used by the slice editor. */
+/* Fonts: the same files the app bundles (offline). */
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;src:url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2"),local("JetBrains Mono")}
+@font-face{font-family:"Inter";font-weight:100 900;src:url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"),local("Inter")}
+
+/* ============ TOKENS (inherited from DESIGN.md v1, editor additions marked A1) ============ */
+:root{
+  --font-ui:"Inter","Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --text-scale:1;
+  --fs-micro:calc(10px * var(--text-scale));   /* A1: ruler labels only */
+  --fs-caption:calc(11px * var(--text-scale));
+  --fs-label:calc(12px * var(--text-scale));
+  --fs-body:calc(13px * var(--text-scale));
+  --fs-title:calc(15px * var(--text-scale));
+  --fs-readout:calc(15px * var(--text-scale)); /* A1: transport time readout */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  --r-window:8px;--r-panel:12px;--r-inset:10px;--r-control:7px;--r-pill:999px;
+  --dur-fast:160ms;--dur-base:240ms;--dur-slow:420ms;
+  --ease-spring:cubic-bezier(.2,.9,.25,1.12);
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --z-canvas:1;--z-region:2;--z-playhead:3;--z-overlay:10;--z-popover:20;--z-sheet:30;--z-toast:40;
+  --rec:#FF453A;--ok:#32D74B;--warn:#FFB340;--err:#FF6961;
+  --panel-w:300px;           /* A1: slices panel, 240–420, persisted */
+}
+[data-theme="graphite"]{
+  --desk:#0C0C0E;--window:#151518;--surface-base:#1B1B1F;--surface-raised:#24242A;--surface-sunken:#101013;--surface-hover:#2C2C33;
+  --sheet-scrim:rgba(10,10,12,.55);--sheet:rgba(28,28,33,.94);--hairline:rgba(255,255,255,.08);--hairline-strong:rgba(255,255,255,.14);
+  --text-1:#EDEDF0;--text-2:#A9A9B3;--text-3:#8E8E98;
+  --shadow-window:0 1px 0 rgba(255,255,255,.04) inset,0 2px 6px rgba(0,0,0,.35),0 18px 48px rgba(0,0,0,.55);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);
+  --wave-idle:#5C5C66;--wave-ink:#6A6A75; /* A1: wave-ink 3.56:1 on sunken */
+}
+[data-theme="paper"]{
+  --desk:#D9D7D2;--window:#F4F3F0;--surface-base:#FBFAF8;--surface-raised:#FFFFFF;--surface-sunken:#ECEAE6;--surface-hover:#E6E4DF;
+  --sheet-scrim:rgba(60,55,50,.25);--sheet:rgba(250,249,247,.95);--hairline:rgba(0,0,0,.09);--hairline-strong:rgba(0,0,0,.16);
+  --text-1:#1C1C1E;--text-2:#55555C;--text-3:#63636B;--err:#C4261C;--warn:#A35F00;
+  --shadow-window:0 2px 6px rgba(0,0,0,.10),0 18px 48px rgba(0,0,0,.18);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.14);
+  --wave-idle:#B5B2AB;--wave-ink:#86827A; /* 3.18:1 */
+}
+[data-theme="kammer"]{
+  --desk:#0D0A08;--window:#18120E;--surface-base:#1F1813;--surface-raised:#2A2019;--surface-sunken:#120D0A;--surface-hover:#33271E;
+  --sheet-scrim:rgba(8,6,4,.55);--sheet:rgba(34,26,20,.95);--hairline:rgba(214,178,120,.12);--hairline-strong:rgba(214,178,120,.22);
+  --text-1:#EFE6D6;--text-2:#BBA98E;--text-3:#9A8A72;
+  --shadow-window:0 1px 0 rgba(214,178,120,.06) inset,0 2px 6px rgba(0,0,0,.4),0 18px 48px rgba(0,0,0,.6);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.5);
+  --wave-idle:#5E4F40;--wave-ink:#75624F; /* 3.32:1 */
+}
+[data-accent="amber"]{--accent:#F2A93B;--accent-ink:#1E1404;--accent-rgb:242,169,59}
+[data-accent="teal"] {--accent:#2BB3A3;--accent-ink:#04201D;--accent-rgb:43,179,163}
+[data-accent="ice"]  {--accent:#5AA9F0;--accent-ink:#04182B;--accent-rgb:90,169,240}
+[data-accent="lime"] {--accent:#A6E22E;--accent-ink:#172204;--accent-rgb:166,226,46}
+[data-theme="graphite"],[data-theme="kammer"]{--accent-text:var(--accent);--accent-mark:var(--accent)}
+[data-theme="paper"]{--accent-mark:var(--accent-text)}
+[data-theme="paper"][data-accent="amber"]{--accent-text:#8A5600}
+[data-theme="paper"][data-accent="teal"]{--accent-text:#0B6E63}
+[data-theme="paper"][data-accent="ice"]{--accent-text:#1F5F99}
+[data-theme="paper"][data-accent="lime"]{--accent-text:#4A6A00}
+/* A1 region tokens: fill is atmosphere only (1.1–1.8:1); edges carry the boundary */
+/* declared on body: they resolve against the theme/accent vars set there */
+body{--region-fill:rgba(var(--accent-rgb),.12);--region-fill-sel:rgba(var(--accent-rgb),.24);--ghost-edge:var(--text-2)}

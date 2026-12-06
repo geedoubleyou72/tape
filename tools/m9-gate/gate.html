@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Same CSP the editor gets in M9 (E12): modules + worklet from tape-app:, PCM by fetch from tape-media: -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' tape-media:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' tape-app:; connect-src 'self' tape-media: tape-app:">
+<title>TAPE M9 gate</title>
+</head>
+<body style="font:13px sans-serif;background:#1b1b1d;color:#ddd">
+<p>TAPE M9 gate spike — preview vs export. Hands off; this closes itself.</p>
+<p id="s">starting…</p>
+<script src="gate.js"></script>
+</body>
+</html>

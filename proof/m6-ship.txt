@@ -1,0 +1,23 @@
+TAPE M6 ship check - 2026-11-18T16:28:02 - WUT-DA-SHOP
+RESULT: PASS (21/21 pass)
+PASS  shortcut in MY AI APPS: target=C:\Windows\System32\wscript.exe args="C:\Users\grant\Desktop\MY AI APPS\TAPE\tools\TAPE.vbs" icon=C:\Users\grant\Desktop\MY AI APPS\TAPE\app\assets\icon.ico
+PASS  shortcut in TAPE: target=C:\Windows\System32\wscript.exe args="C:\Users\grant\Desktop\MY AI APPS\TAPE\tools\TAPE.vbs" icon=C:\Users\grant\Desktop\MY AI APPS\TAPE\app\assets\icon.ico
+PASS  launch 1 from MY AI APPS\TAPE.lnk: session 635472
+PASS  launch 1 splash: splash shown 39 ms after boot (limit 500)
+PASS  launch 1 splash steps: 8%: Starting the audio helper… / 34%: Looking for browsers… / 70%: Applying your settings… / 100%: Ready
+PASS  launch 1 startup: startup done in 1595 ms; window up 2.2 s after the click
+PASS  launch 1 window: renderer reported ready
+PASS  launch 1 shortcuts refreshed: 2 written (bundled (46 ms), bundled (10 ms))
+PASS  launch 1 log clean: no ERROR/CRITICAL lines
+PASS  launch 1 no leftovers: TAPE and its audio helper gone 1.2 s after quit
+PASS  launch 1 clean shutdown: shutdown: quit requested by a second launch (--quit); helper state=idle
+PASS  launch 2 from MY AI APPS\TAPE.lnk: session 898b9c
+PASS  launch 2 splash: splash shown 34 ms after boot (limit 500)
+PASS  launch 2 splash steps: 8%: Starting the audio helper… / 34%: Looking for browsers… / 70%: Applying your settings… / 100%: Ready
+PASS  launch 2 startup: startup done in 1604 ms; window up 2.1 s after the click
+PASS  launch 2 window: renderer reported ready
+PASS  launch 2 shortcuts refreshed: 2 written (bundled (40 ms), bundled (10 ms))
+PASS  launch 2 log clean: no ERROR/CRITICAL lines
+PASS  launch 2 no leftovers: TAPE and its audio helper gone 1.2 s after quit
+PASS  launch 2 clean shutdown: shutdown: quit requested by a second launch (--quit); helper state=idle
+PASS  two launches, two sessions: 635472 then 898b9c

@@ -1,0 +1,80 @@
+{
+  "session": "093f54",
+  "results": [
+    {
+      "id": "launch",
+      "status": "PASS",
+      "note": "started by TAPE.vbs (Grant's launcher), single window, helper up"
+    },
+    {
+      "id": "splash",
+      "status": "PASS",
+      "note": "shown 35 ms after boot; 4 shots; steps: startup 8%: Starting the audio helper… / startup 34%: Looking for browsers… / startup 70%: Applying your settings… / startup 100%: Ready"
+    },
+    {
+      "id": "resize",
+      "status": "PASS",
+      "note": "canvas 573x379 -> maximized 3347x1207 -> restored 573x379 (wrap right 624/640, bottom 460/564)"
+    },
+    {
+      "id": "keyboard",
+      "status": "PASS",
+      "note": "3x Tab -> focus on btnSettings outline=solid/none; shortcut sheet shot taken"
+    },
+    {
+      "id": "settings-panel",
+      "status": "PASS",
+      "note": "19 rows for 19 user settings; missing: none; unlabeled/no-control/no-reset: none"
+    },
+    {
+      "id": "set-appearance",
+      "status": "PASS",
+      "note": "theme -> kammer: body data-theme=kammer, saved=kammer"
+    },
+    {
+      "id": "set-behavior",
+      "status": "PASS",
+      "note": "keep on top -> on: window.isAlwaysOnTop()=true"
+    },
+    {
+      "id": "set-logging",
+      "status": "PASS",
+      "note": "log detail -> debug: 79 DEBUG lines this session (51 right after the switch)"
+    },
+    {
+      "id": "set-general",
+      "status": "PASS",
+      "note": "file name pattern -> ACCEPT_{date}_{time}: saved ACCEPT_2026-11-18_1631.wav"
+    },
+    {
+      "id": "set-recording",
+      "status": "PASS",
+      "note": "sample rate -> 44.1 kHz: file header 44100 Hz / 16-bit / 2 ch, 3.015 s"
+    },
+    {
+      "id": "diagnostics",
+      "status": "PASS",
+      "note": "Copy Diagnostics -> 409 lines, 59129 chars (clipboard restored)"
+    },
+    {
+      "id": "icon-apply",
+      "status": "PASS",
+      "note": "custom icon stored by copy: png=true ico=true (43714 bytes)"
+    },
+    {
+      "id": "icon-fallback-live",
+      "status": "PASS",
+      "note": "custom.png deleted -> icon.current() returned bundled default (custom=false), WARNING logged"
+    },
+    {
+      "id": "error",
+      "status": "PASS",
+      "note": "event=error:folder_unwritable; overlay=ovErrGeneric; visible text=\"Can't save to …\\System32\\TAPE-accept-test Windows won't let TAPE write there. Choose another folder in Settings, then press Record again. OK Show details\"; leaks machinery=false; cause in log=true"
+    },
+    {
+      "id": "layout",
+      "status": "PASS",
+      "note": "idle, settings, scrolled icon row, error + details: nothing past the right edge, titlebar stays at top"
+    }
+  ]
+}

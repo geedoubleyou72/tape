@@ -1,0 +1,177 @@
+TAPE M9 gate spike — Sat Nov 28 2026 15:37:58 GMT-0600 (Central Standard Time)
+Electron 38.8.6 · Chromium 140.0.7339.249 · Node 22.22.0 · V8 14.0.365.10-electron.0
+Core = every M9 stage (pitch/speed, EQ, 808 tone, chorus, flanger, echo, delay, volume + limiter) + 5 ms edge fades. Preview = AudioWorklet capture tap; export = render.worker.
+Jobs: 20 (synth 48k/16 stereo | synth 44.1k/24 mono | synth 48k/32f stereo | real TAPE_2026-11-27_2038.wav)
+
+PASS  tape-app allowlist: serves tape-app://dsp/shared/dsp/core.mjs; refuses 5 outside/escaping URLs
+PASS  fx engine loads over tape-app:// (sandboxed renderer): import fx-engine.mjs OK
+PASS  renderer cannot fetch outside the allowlist: tape-app://dsp/main/main.js -> 403, tape-app://dsp/main/editor.js -> 403
+PASS  worklet runs the core: AudioWorklet 'tape-fx' at 48000 Hz (context 48000 Hz), output latency 82.0 ms
+PASS  synth 48k/16 stereo · vol +3.5 dB · export render: 192000 frames in 16 ms (4.0 ms per audio s), latency 0
+PASS  synth 48k/16 stereo · vol +3.5 dB · preview (worklet): 192000/192000 frames, 0 underruns, 4001 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · vol +3.5 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · vol +3.5 dB · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/16 stereo · vol +3.5 dB · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 3ed3222e4994efdc7e8032b7e13e8c06 vs preview 3ed3222e4994efdc7e8032b7e13e8c06
+PASS  synth 48k/16 stereo · vol +3.5 dB · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · vol +3.5 dB · determinism (render twice): md5 e9193581072658d54a9a8d4f65533ac4
+PASS  synth 48k/16 stereo · vol +3.5 dB · gain applied: out -20.06 dBFS − source -23.56 dBFS = 3.500 dB (want 3.5 ± 0.1)
+PASS  synth 48k/16 stereo · vol −12 dB · export render: 192000 frames in 18 ms (4.5 ms per audio s), latency 0
+PASS  synth 48k/16 stereo · vol −12 dB · preview (worklet): 192000/192000 frames, 0 underruns, 3995 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · vol −12 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · vol −12 dB · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/16 stereo · vol −12 dB · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 a8e48c30393595cf70508c48514d3d20 vs preview a8e48c30393595cf70508c48514d3d20
+PASS  synth 48k/16 stereo · vol −12 dB · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · vol −12 dB · determinism (render twice): md5 4dc8e3ee66f1510bd4a7c5f3d8a12f70
+PASS  synth 48k/16 stereo · vol −12 dB · gain applied: out -35.56 dBFS − source -23.56 dBFS = -12.000 dB (want -12 ± 0.1)
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · export render: 192000 frames in 298 ms (74.5 ms per audio s), latency 104
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · preview (worklet): 192000/192000 frames, 0 underruns, 4001 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · realtime headroom (worklet): 3 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 2 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 9eabd75792bb9511dd1468ace6b35c29 vs preview 9eabd75792bb9511dd1468ace6b35c29
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · determinism (render twice): md5 1b8cb5eefb33b89c81aa2e05206b6bfd
+PASS  synth 48k/16 stereo · pitch −2 st + EQ · effect audible: output vs source: max sample difference -12.2 dB, out -23.90 dBFS vs source -23.56 dBFS, 192000 frames from 192000
+PASS  synth 48k/16 stereo · tape speed 0.85× · export render: 225882 frames in 240 ms (51.0 ms per audio s), latency 104
+PASS  synth 48k/16 stereo · tape speed 0.85× · preview (worklet): 225882/225882 frames, 0 underruns, 4719 ms wall for 4.706 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · tape speed 0.85× · realtime headroom (worklet): 0 of 1765 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · tape speed 0.85× · preview == export (float): bit-identical, 451764 samples
+PASS  synth 48k/16 stereo · tape speed 0.85× · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 225882 frames; data md5 cb7ec6271e717f216c8b716de6fbffec vs preview cb7ec6271e717f216c8b716de6fbffec
+PASS  synth 48k/16 stereo · tape speed 0.85× · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · tape speed 0.85× · determinism (render twice): md5 d3d665b5c9c28dbac1fc1c7743c05c0a
+PASS  synth 48k/16 stereo · tape speed 0.85× · effect audible: output vs source: max sample difference -12.0 dB, out -23.57 dBFS vs source -Infinity dBFS, 225882 frames from 192000
+PASS  synth 48k/16 stereo · chorus + flanger · export render: 192000 frames in 182 ms (45.5 ms per audio s), latency 104
+PASS  synth 48k/16 stereo · chorus + flanger · preview (worklet): 192000/192000 frames, 0 underruns, 4001 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · chorus + flanger · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · chorus + flanger · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/16 stereo · chorus + flanger · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 f536b24765f8729c1cb7c2d71345cfeb vs preview f536b24765f8729c1cb7c2d71345cfeb
+PASS  synth 48k/16 stereo · chorus + flanger · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · chorus + flanger · determinism (render twice): md5 b4d254a9b9761233ffe6b8e474a3f144
+PASS  synth 48k/16 stereo · chorus + flanger · effect audible: output vs source: max sample difference -18.0 dB, out -28.44 dBFS vs source -23.56 dBFS, 192000 frames from 192000
+PASS  synth 48k/16 stereo · echo + delay · export render: 192000 frames in 156 ms (39.0 ms per audio s), latency 104
+PASS  synth 48k/16 stereo · echo + delay · preview (worklet): 192000/192000 frames, 0 underruns, 4000 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · echo + delay · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · echo + delay · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/16 stereo · echo + delay · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 cc5782e96b6cd081e087894612bdcb79 vs preview cc5782e96b6cd081e087894612bdcb79
+PASS  synth 48k/16 stereo · echo + delay · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · echo + delay · determinism (render twice): md5 e089797b6d8d89d8f14820a6ba712190
+PASS  synth 48k/16 stereo · echo + delay · effect audible: output vs source: max sample difference -19.0 dB, out -22.01 dBFS vs source -23.56 dBFS, 192000 frames from 192000
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · export render: 192000 frames in 162 ms (40.5 ms per audio s), latency 104
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · preview (worklet): 192000/192000 frames, 0 underruns, 3983 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 314a68ff6773ca01c7230eae98a20059 vs preview 314a68ff6773ca01c7230eae98a20059
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · determinism (render twice): md5 d07a0c3bde1c6498f02397a547e24baf
+PASS  synth 48k/16 stereo · 808 tone + limiter +12 dB · effect audible: output vs source: max sample difference -7.7 dB, out -11.89 dBFS vs source -23.56 dBFS, 192000 frames from 192000
+PASS  synth 48k/16 stereo · every stage on · export render: 166957 frames in 369 ms (106.1 ms per audio s), latency 104
+PASS  synth 48k/16 stereo · every stage on · preview (worklet): 166957/166957 frames, 0 underruns, 3493 ms wall for 3.478 s, ctx 48000 Hz
+PASS  synth 48k/16 stereo · every stage on · realtime headroom (worklet): 2 of 1305 quanta took ≥ 2 ms (each has 2.67 ms), slowest 2 ms vs 41 ms allowed (half the 82 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/16 stereo · every stage on · preview == export (float): bit-identical, 333914 samples
+PASS  synth 48k/16 stereo · every stage on · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 166957 frames; data md5 bd38da237b6c652108d38cab5be4286b vs preview bd38da237b6c652108d38cab5be4286b
+PASS  synth 48k/16 stereo · every stage on · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  synth 48k/16 stereo · every stage on · determinism (render twice): md5 49a17100754a0808727471c13698fe7b
+PASS  synth 48k/16 stereo · every stage on · effect audible: output vs source: max sample difference -8.7 dB, out -26.64 dBFS vs source -23.61 dBFS, 166957 frames from 192000
+PASS  synth 44.1k/24 mono · vol +3.5 dB · export render: 176400 frames in 14 ms (3.5 ms per audio s), latency 0
+PASS  synth 44.1k/24 mono · vol +3.5 dB · preview (worklet): 176400/176400 frames, 0 underruns, 4021 ms wall for 4.000 s, ctx 44100 Hz
+PASS  synth 44.1k/24 mono · vol +3.5 dB · realtime headroom (worklet): 0 of 1379 quanta took ≥ 2 ms (each has 2.90 ms), slowest 1 ms vs 40 ms allowed (half the 80 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 44.1k/24 mono · vol +3.5 dB · preview == export (float): bit-identical, 176400 samples
+PASS  synth 44.1k/24 mono · vol +3.5 dB · export file == preview (encoded): 24-bit 1 ch 44100 Hz, 176400 frames; data md5 ea6edbb0f5162dffbf67ff06a7095cd5 vs preview ea6edbb0f5162dffbf67ff06a7095cd5
+PASS  synth 44.1k/24 mono · vol +3.5 dB · export format = source: fmt chunk 7698288ea1fce0a3fc90ca84d48bfefe vs source 7698288ea1fce0a3fc90ca84d48bfefe
+PASS  synth 44.1k/24 mono · vol +3.5 dB · determinism (render twice): md5 e3df364d859b95f80331d0acf3d37b6a
+PASS  synth 44.1k/24 mono · vol +3.5 dB · gain applied: out -17.51 dBFS − source -21.01 dBFS = 3.500 dB (want 3.5 ± 0.1)
+PASS  synth 44.1k/24 mono · vol −12 dB · export render: 176400 frames in 13 ms (3.3 ms per audio s), latency 0
+PASS  synth 44.1k/24 mono · vol −12 dB · preview (worklet): 176400/176400 frames, 0 underruns, 4001 ms wall for 4.000 s, ctx 44100 Hz
+PASS  synth 44.1k/24 mono · vol −12 dB · realtime headroom (worklet): 0 of 1379 quanta took ≥ 2 ms (each has 2.90 ms), slowest 0 ms vs 40 ms allowed (half the 80 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 44.1k/24 mono · vol −12 dB · preview == export (float): bit-identical, 176400 samples
+PASS  synth 44.1k/24 mono · vol −12 dB · export file == preview (encoded): 24-bit 1 ch 44100 Hz, 176400 frames; data md5 550efefeacf80e07d9f783230d3879db vs preview 550efefeacf80e07d9f783230d3879db
+PASS  synth 44.1k/24 mono · vol −12 dB · export format = source: fmt chunk 7698288ea1fce0a3fc90ca84d48bfefe vs source 7698288ea1fce0a3fc90ca84d48bfefe
+PASS  synth 44.1k/24 mono · vol −12 dB · determinism (render twice): md5 67cbd9b6284a83062532490257655d09
+PASS  synth 44.1k/24 mono · vol −12 dB · gain applied: out -33.01 dBFS − source -21.01 dBFS = -12.000 dB (want -12 ± 0.1)
+PASS  synth 48k/32f stereo · vol +3.5 dB · export render: 192000 frames in 17 ms (4.3 ms per audio s), latency 0
+PASS  synth 48k/32f stereo · vol +3.5 dB · preview (worklet): 192000/192000 frames, 0 underruns, 4000 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/32f stereo · vol +3.5 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/32f stereo · vol +3.5 dB · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/32f stereo · vol +3.5 dB · export file == preview (encoded): 32-bit float 2 ch 48000 Hz, 192000 frames; data md5 8d7875877f4cb47bab5c0a23f986debf vs preview 8d7875877f4cb47bab5c0a23f986debf
+PASS  synth 48k/32f stereo · vol +3.5 dB · export format = source: fmt chunk 003dbb863c38498e6f9690e3abe36464 vs source 003dbb863c38498e6f9690e3abe36464
+PASS  synth 48k/32f stereo · vol +3.5 dB · determinism (render twice): md5 0738627bce9467035ada991624969c41
+PASS  synth 48k/32f stereo · vol +3.5 dB · gain applied: out -20.06 dBFS − source -23.56 dBFS = 3.500 dB (want 3.5 ± 0.1)
+PASS  synth 48k/32f stereo · vol −12 dB · export render: 192000 frames in 17 ms (4.3 ms per audio s), latency 0
+PASS  synth 48k/32f stereo · vol −12 dB · preview (worklet): 192000/192000 frames, 0 underruns, 4000 ms wall for 4.000 s, ctx 48000 Hz
+PASS  synth 48k/32f stereo · vol −12 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  synth 48k/32f stereo · vol −12 dB · preview == export (float): bit-identical, 384000 samples
+PASS  synth 48k/32f stereo · vol −12 dB · export file == preview (encoded): 32-bit float 2 ch 48000 Hz, 192000 frames; data md5 6593e36f54004c0992572e86bdd2385b vs preview 6593e36f54004c0992572e86bdd2385b
+PASS  synth 48k/32f stereo · vol −12 dB · export format = source: fmt chunk 003dbb863c38498e6f9690e3abe36464 vs source 003dbb863c38498e6f9690e3abe36464
+PASS  synth 48k/32f stereo · vol −12 dB · determinism (render twice): md5 197de8dcfea5a30372eca15924351584
+PASS  synth 48k/32f stereo · vol −12 dB · gain applied: out -35.56 dBFS − source -23.56 dBFS = -12.000 dB (want -12 ± 0.1)
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · export render: 192000 frames in 18 ms (4.5 ms per audio s), latency 0
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · preview (worklet): 192000/192000 frames, 0 underruns, 3990 ms wall for 4.000 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · preview == export (float): bit-identical, 384000 samples
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 18a7e178e13d8136c31e8b6c695e60b4 vs preview 18a7e178e13d8136c31e8b6c695e60b4
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · determinism (render twice): md5 514a5ebebddbcd8d4899c57a95561f53
+PASS  real TAPE_2026-11-27_2038.wav · vol +3.5 dB · gain applied: out -28.08 dBFS − source -31.58 dBFS = 3.500 dB (want 3.5 ± 0.1)
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · export render: 192000 frames in 23 ms (5.8 ms per audio s), latency 0
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · preview (worklet): 192000/192000 frames, 0 underruns, 3988 ms wall for 4.000 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · preview == export (float): bit-identical, 384000 samples
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 25a49bf13e3c3c0ecb76e2cf4ef4cc02 vs preview 25a49bf13e3c3c0ecb76e2cf4ef4cc02
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · determinism (render twice): md5 34b2ee01f1e014572d2245484c881e95
+PASS  real TAPE_2026-11-27_2038.wav · vol −12 dB · gain applied: out -43.58 dBFS − source -31.58 dBFS = -12.000 dB (want -12 ± 0.1)
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · export render: 192000 frames in 311 ms (77.8 ms per audio s), latency 104
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · preview (worklet): 192000/192000 frames, 0 underruns, 4002 ms wall for 4.000 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · realtime headroom (worklet): 3 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 3 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · preview == export (float): bit-identical, 384000 samples
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 fd0cba83348c2c9fb50b8c1fa92312c7 vs preview fd0cba83348c2c9fb50b8c1fa92312c7
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · determinism (render twice): md5 0291f6758179cad44b632323b85167ee
+PASS  real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ · effect audible: output vs source: max sample difference -15.0 dB, out -32.34 dBFS vs source -31.58 dBFS, 192000 frames from 192000
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · export render: 225882 frames in 242 ms (51.4 ms per audio s), latency 104
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · preview (worklet): 225882/225882 frames, 0 underruns, 4720 ms wall for 4.706 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · realtime headroom (worklet): 0 of 1765 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · preview == export (float): bit-identical, 451764 samples
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 225882 frames; data md5 63c03bd3ce244d66a77bbfa6428835c8 vs preview 63c03bd3ce244d66a77bbfa6428835c8
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · determinism (render twice): md5 c0c933ef89813d2d70c55bd33dade683
+PASS  real TAPE_2026-11-27_2038.wav · tape speed 0.85× · effect audible: output vs source: max sample difference -16.4 dB, out -31.58 dBFS vs source -Infinity dBFS, 225882 frames from 192000
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · export render: 192000 frames in 184 ms (46.0 ms per audio s), latency 104
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · preview (worklet): 192000/192000 frames, 0 underruns, 3986 ms wall for 4.000 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · preview == export (float): bit-identical, 384000 samples
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 308a6701e84be857b0643bc05d6009d0 vs preview 308a6701e84be857b0643bc05d6009d0
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · determinism (render twice): md5 826a63a0b76f84cfd00a3bc204056bbe
+PASS  real TAPE_2026-11-27_2038.wav · chorus + flanger · effect audible: output vs source: max sample difference -20.1 dB, out -37.10 dBFS vs source -31.58 dBFS, 192000 frames from 192000
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · export render: 192000 frames in 155 ms (38.8 ms per audio s), latency 104
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · preview (worklet): 192000/192000 frames, 0 underruns, 3999 ms wall for 4.000 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · preview == export (float): bit-identical, 384000 samples
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 f5b309b9b3a7990c7b23a270a34163f9 vs preview f5b309b9b3a7990c7b23a270a34163f9
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · determinism (render twice): md5 8108171b00f2ae721c5d27d946f86faf
+PASS  real TAPE_2026-11-27_2038.wav · echo + delay · effect audible: output vs source: max sample difference -20.8 dB, out -31.29 dBFS vs source -31.58 dBFS, 192000 frames from 192000
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · export render: 192000 frames in 162 ms (40.5 ms per audio s), latency 104
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · preview (worklet): 192000/192000 frames, 0 underruns, 3988 ms wall for 4.000 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · realtime headroom (worklet): 0 of 1500 quanta took ≥ 2 ms (each has 2.67 ms), slowest 1 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · preview == export (float): bit-identical, 384000 samples
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 192000 frames; data md5 d9af016f6c4f4bc1fe3dd9c2917a4dce vs preview d9af016f6c4f4bc1fe3dd9c2917a4dce
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · determinism (render twice): md5 88ad73879c55e6676f5e1bc62367534c
+PASS  real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB · effect audible: output vs source: max sample difference -6.7 dB, out -19.09 dBFS vs source -31.58 dBFS, 192000 frames from 192000
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · export render: 166957 frames in 387 ms (111.3 ms per audio s), latency 104
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · preview (worklet): 166957/166957 frames, 0 underruns, 3481 ms wall for 3.478 s, ctx 48000 Hz
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · realtime headroom (worklet): 2 of 1305 quanta took ≥ 2 ms (each has 2.67 ms), slowest 2 ms vs 36 ms allowed (half the 72 ms output buffer), device glitches not reported; pass ≤ 5 % slow
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · preview == export (float): bit-identical, 333914 samples
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · export file == preview (encoded): 16-bit 2 ch 48000 Hz, 166957 frames; data md5 2da5b2689f51abe88aae3a59c16cc380 vs preview 2da5b2689f51abe88aae3a59c16cc380
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · export format = source: fmt chunk 982323aab51bfc8cb1e94f2e438ca8b7 vs source 982323aab51bfc8cb1e94f2e438ca8b7
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · determinism (render twice): md5 13a99dafad4a88baedaa95dfd97d2eeb
+PASS  real TAPE_2026-11-27_2038.wav · every stage on · effect audible: output vs source: max sample difference -14.0 dB, out -31.57 dBFS vs source -31.62 dBFS, 166957 frames from 192000
+PASS  CSP clean (whole run): no securitypolicyviolation events
+PASS  original untouched: md5 c41581c49ca24ab6432563bd7470f175
+
+RESULT PASS 166/166
+
+-- tape-app log --
+warn tape-app: refused tape-app://dsp/main/main.js
+warn tape-app: refused tape-app://dsp/main/editor.js

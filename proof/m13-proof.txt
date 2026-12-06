@@ -1,0 +1,71 @@
+TAPE M13 proof (steps 1+2: chain v2, ModBus, regression gate, robot stages, stage LFOs) — Thu Dec 03 2026 19:10:42 GMT-0600 (Central Standard Time)
+node 22.22.0 · V8 14.0.365.10-electron.0 · electron 38.8.6 · Windows_NT 10.0.26300
+
+PASS  A · job1 synth 48k/16 stereo · vol +3.5 dB: data md5 3ed3222e4994efdc7e8032b7e13e8c06 == golden; core floats bit-identical (17 ms)
+PASS  A · job2 synth 48k/16 stereo · vol −12 dB: data md5 a8e48c30393595cf70508c48514d3d20 == golden; core floats bit-identical (15 ms)
+PASS  A · job3 synth 48k/16 stereo · pitch −2 st + EQ: data md5 9eabd75792bb9511dd1468ace6b35c29 == golden; core floats bit-identical (270 ms)
+PASS  A · job4 synth 48k/16 stereo · tape speed 0.85×: data md5 cb7ec6271e717f216c8b716de6fbffec == golden; core floats bit-identical (208 ms)
+PASS  A · job5 synth 48k/16 stereo · chorus + flanger: data md5 f536b24765f8729c1cb7c2d71345cfeb == golden; core floats bit-identical (163 ms)
+PASS  A · job6 synth 48k/16 stereo · echo + delay: data md5 cc5782e96b6cd081e087894612bdcb79 == golden; core floats bit-identical (141 ms)
+PASS  A · job7 synth 48k/16 stereo · 808 tone + limiter +12 dB: data md5 314a68ff6773ca01c7230eae98a20059 == golden; core floats bit-identical (142 ms)
+PASS  A · job8 synth 48k/16 stereo · every stage on: data md5 bd38da237b6c652108d38cab5be4286b == golden; core floats bit-identical (334 ms)
+PASS  A · job9 synth 44.1k/24 mono · vol +3.5 dB: data md5 ea6edbb0f5162dffbf67ff06a7095cd5 == golden; core floats bit-identical (11 ms)
+PASS  A · job10 synth 44.1k/24 mono · vol −12 dB: data md5 550efefeacf80e07d9f783230d3879db == golden; core floats bit-identical (11 ms)
+PASS  A · job11 synth 48k/32f stereo · vol +3.5 dB: data md5 8d7875877f4cb47bab5c0a23f986debf == golden; core floats bit-identical (13 ms)
+PASS  A · job12 synth 48k/32f stereo · vol −12 dB: data md5 6593e36f54004c0992572e86bdd2385b == golden; core floats bit-identical (14 ms)
+PASS  A · job13 real TAPE_2026-11-27_2038.wav · vol +3.5 dB: data md5 18a7e178e13d8136c31e8b6c695e60b4 == golden; core floats bit-identical (18 ms)
+PASS  A · job14 real TAPE_2026-11-27_2038.wav · vol −12 dB: data md5 25a49bf13e3c3c0ecb76e2cf4ef4cc02 == golden; core floats bit-identical (17 ms)
+PASS  A · job15 real TAPE_2026-11-27_2038.wav · pitch −2 st + EQ: data md5 fd0cba83348c2c9fb50b8c1fa92312c7 == golden; core floats bit-identical (288 ms)
+PASS  A · job16 real TAPE_2026-11-27_2038.wav · tape speed 0.85×: data md5 63c03bd3ce244d66a77bbfa6428835c8 == golden; core floats bit-identical (206 ms)
+PASS  A · job17 real TAPE_2026-11-27_2038.wav · chorus + flanger: data md5 308a6701e84be857b0643bc05d6009d0 == golden; core floats bit-identical (164 ms)
+PASS  A · job18 real TAPE_2026-11-27_2038.wav · echo + delay: data md5 f5b309b9b3a7990c7b23a270a34163f9 == golden; core floats bit-identical (143 ms)
+PASS  A · job19 real TAPE_2026-11-27_2038.wav · 808 tone + limiter +12 dB: data md5 d9af016f6c4f4bc1fe3dd9c2917a4dce == golden; core floats bit-identical (141 ms)
+PASS  A · job20 real TAPE_2026-11-27_2038.wav · every stage on: data md5 2da5b2689f51abe88aae3a59c16cc380 == golden; core floats bit-identical (335 ms)
+PASS  A · regression gate (kill criterion): 20/20 M9 jobs byte-identical with the M13 core
+PASS  B · v1 drums on migrates: v 2, tempo 96, drums key gone, fixes [drums removed], delay 1/4 = 625 ms
+PASS  B · v1 drums off: no "drums removed": tempo 140, fixes [none]
+PASS  B · v1 without drums: tempo from Settings: tempo 101, fixes 0
+PASS  B · newer format refused: This preset was made by a newer TAPE (format 3). Update TAPE to use it.
+PASS  B · v2 defaults round-trip clean: fixes 0/0, robot.on true, lfo seeds 5eed0001/5eed0002, synced true/true, neutral true
+PASS  B · v2 clamps + rejects: 10 fixes: robot.on: not true/false -> true; robot.ring.shape: "tri" -> sine; robot.ring.freq: 99999 -> 2000; robot.crush.bits: 3.4 -> 3; robot.vocoder.bands: 13 -> 12; lfo[0].target: "drums.bpm" -> none; lfo[0].hz: 0 -> 0.05; lfo[0].depth: 300 -> 100; lfo[1].seed: bad -> default; lfo[1].shape: "wobble" -> sine
+PASS  B · Robot bypass = neutral, settings kept (R3): ring on -> [ring,out], bypassed -> [out] neutral true
+PASS  B · stage order R1 (D38): [pitch,voice,vocoder,ring,reson,crush,eq,tone808,chorus,flanger,echo,delay,out]
+PASS  B · LFOs and neutral (R18): out.vol LFO neutral false; LFO on an off chorus neutral true; depth 0 neutral true; chorus mix 0 + LFO -> [chorus,out]; flat EQ + LFO -> [eq,out]; pitch 0 st + LFO -> [pitch,out]
+PASS  B · summary lists robot stages + LFOs (A4.14): ring 30 Hz sine · lfo1 ring.freq sine 2.0 Hz 40% · out 0.0 dB lim -1.0
+PASS  B · LFO target list: 24 targets: pitch.st formant.shift vocoder.note ring.freq ring.mix reson.tune crush.rate eq.0 eq.1 eq.2 eq.3 eq.4 eq.5 eq.6 eq.7 eq.8 eq.9 chorus.rate chorus.depth flanger.rate flanger.depth echo.mix delay.mix out.vol
+PASS  B · built-ins are v2 chains: Telephone, Slowed + boom, Wide chorus, Dub echo
+PASS  B · robot stage failures carry robot.* names (R22): robot.ring, robot.crush, robot.reson, robot.vocoder, robot.formant, robot.tune
+PASS  C · value = centre + A·w per sample (R15): sine 2 Hz depth 40 on Volume 0 dB: A = 0.4 × 18 = 7.2 dB; max error vs formula 5.12e-7 dB (float32 output)
+PASS  C · LFO rate: measured period 500.000 ms (want 500 ±1 %) over 4 cycles
+PASS  C · LFO depth: swing -7.200 … +7.200 dB (want ±7.2 ±2 %)
+PASS  C · LFO sync (tempo 90, 1 bar): = 0.375 Hz; max error 5.17e-7 dB
+PASS  C · clamped at the range ends, centred on the set value: Volume +6 dB, depth 100 (±18): -12.000 … 12.000 dB (want −12 … +12 clamped)
+PASS  C · two LFOs on one target add (D41): sine 1 Hz 30 % + triangle 0.5 Hz 20 %: max error 5.16e-7 dB
+PASS  C · shape triangle: 3 Hz depth 50: range -9.00 … 9.00 dB, largest step 0.0023 dB/sample (1 ms slew limit 0.3750), formula error 5.1e-7
+PASS  C · shape square: 3 Hz depth 50: range -9.00 … 9.00 dB, largest step 0.3750 dB/sample (1 ms slew limit 0.3750), formula error 4.9e-7
+PASS  C · shape saw: 3 Hz depth 50: range -8.97 … 8.97 dB, largest step 0.3739 dB/sample (1 ms slew limit 0.3750), formula error 5.2e-7
+PASS  C · shape random: 3 Hz depth 50: range -6.56 … 8.52 dB, largest step 0.2552 dB/sample (1 ms slew limit 0.3750), formula error 4.6e-7
+PASS  C · random LFO seeded (R14): seed 1234 twice identical; seed 99 differs; mid-cycle values -9.5196, 7.5157, 4.3784, -1.8476 … = 10.8 × hash(seed, k)
+PASS  C · block-split independent (worklet quanta vs worker blocks): 2 LFOs on Volume + limiter, stereo noise 5 s: 128-frame blocks == 1/37/128/91/7/128/64 splits, bit-identical
+PASS  C · seek lands on the same samples (closed-form phase): cold start at frame 112560 (2.345 s) == the full render from there, bit-identical (limiter off: its look-ahead state is E14's known seek difference)
+PASS  C · LFO phase = output frame through latency (R13): limiter on (latency 104, no reduction at −12 dB): output dB vs −12 + 7.2·sin(2π·2·i/fs), max error 5.12e-7 dB
+PASS  C · cost of the modulated path: Volume + limiter, stereo: 30.7 ms per audio s plain, 32.7 with 2 LFOs on Volume (+2.0; pass < +10)
+PASS  D · ring mod (sine): 440 Hz × 100 Hz: 340 Hz -12.0 dB, 540 Hz -12.0 dB (want −12), 440 Hz -265.8 dB (> 40 dB under)
+PASS  D · ring mod (square): fc sidebands -9.9 dB; 3fc 140/740 Hz -19.5/-19.5 dB (square: −9.5 under); 5fc 940 Hz -23.9 dB
+PASS  D · bitcrusher: 5 bit / 6 kHz on 440 Hz: every sample on the 2^−4 grid (max off 0.0e+0 steps); 5599 holds, all 8 ±1 frames (or multiples where the level repeats), 0 shorter; alias at 5560 Hz -21.8 dB re 440 Hz; silence stays 0: true
+PASS  D · resonator: white noise, A3: peaks 219.5 / 441.7 / 662.5 Hz (want 220 / 440 / 660 ±1 %)
+PASS  D · resonator (Hz mode, no damping): 1000 Hz: peak 997.9 Hz
+PASS  D · formant: vowel 120 Hz F1 717 Hz: +4 st -> 937 Hz (×1.306, want ×1.260 ±5 %), −4 st -> 566 Hz (×0.789); f0 120.00 -> 120.00 Hz (-0.0 cents, autocorrelation)
+PASS  D · voice engine at identity: formant 0 (stage built by Robot pitch on, no track: PSOLA 1:1, latency 4096 since M14): max |out − in| 0.0e+0, latency 4096 compensated
+PASS  D · vocoder level (make-up): pink −18 dBFS in -> 8/saw -17.34, 8/buzz -18.17, 8/chord -18.16, 16/saw -17.37, 16/buzz -17.69, 16/chord -18.32, 32/saw -17.78, 32/buzz -17.50, 32/chord -18.91 dBFS (want −18 ±1)
+PASS  D · vocoder carrier = D2 harmonics: 54 spectral peaks 110 Hz–4 kHz, all within 0.84 % of k × 73.42 Hz (want ±1 %)
+PASS  D · vocoder band envelopes: 16 bands, noise bursts gated independently in bands 1/5/9/13 (134/431/1386/4460 Hz): output band envelope vs input band envelope (100 ms windows) corr 0.925 / 0.909 / 0.959 / 0.918 (want > 0.9)
+PASS  E · LFO on ring.freq: rate: carrier frequency swings with period 2000.0 ms (want 2000 ±1 %)
+PASS  E · LFO on ring.freq: swing (log scale): 200 Hz, depth 40 = ±1.329 oct: measured 79.6 … 502.4 Hz (want 79.6 … 502.4), per-cycle max error 0.01 % (want < 2 %)
+PASS  E · LFO on pitch.st: 440 Hz, Pitch 0 st + LFO ±3 st at 0.5 Hz: 224 windows of 20 ms, measured pitch vs 440·2^(3·sin/12) max 6.3 cents (per-hop steps, pass < 25); length 240000 = source
+PASS  E · LFO on an EQ band: 1 kHz band flat + square LFO depth 50 (±6 dB): 1 kHz tone 6.00 dB in the high half, -6.00 dB in the low half
+PASS  E · everything on + 2 LFOs: deterministic + block-split independent: [pitch,voice,vocoder,ring,reson,crush,eq,tone808,chorus,flanger,echo,delay,out], latency 2152: render twice identical, odd block splits identical (261818 frames)
+PASS  E · Robot bypass == the chain without robot stages: bypass keys [pitch,eq,tone808,chorus,flanger,echo,delay,out]
+PASS  E · CPU everything on (32-band vocoder, 2 LFOs, stereo): 184 ms per audio s (pass ≤ 300 on wut-da-shop)
+
+RESULT PASS 66/66

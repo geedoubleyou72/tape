@@ -1,0 +1,24 @@
+TAPE M4 acceptance - phase 2 of 2 - 2026-11-18T22:31:53.750Z - session ed593b
+
+[PASS] launch               started by TAPE.vbs (Grant's launcher), single window, helper up
+[PASS] splash               shown 35 ms after boot; 4 shots; steps: startup 8%: Starting the audio helper… / startup 34%: Looking for browsers… / startup 70%: Applying your settings… / startup 100%: Ready
+[PASS] keyboard             3x Tab -> focus on btnSettings outline=solid/none; shortcut sheet shot taken
+[PASS] settings-panel       19 rows for 19 user settings; missing: none; unlabeled/no-control/no-reset: none
+[PASS] diagnostics          Copy Diagnostics -> 409 lines, 59129 chars (clipboard restored)
+[PASS] set-general          file name pattern -> ACCEPT_{date}_{time}: saved ACCEPT_2026-11-18_1631.wav
+[PASS] set-recording        sample rate -> 44.1 kHz: file header 44100 Hz / 16-bit / 2 ch, 3.015 s
+[PASS] set-appearance       theme -> kammer: body data-theme=kammer, saved=kammer
+[PASS] set-behavior         keep on top -> on: window.isAlwaysOnTop()=true
+[PASS] set-logging          log detail -> debug: 79 DEBUG lines this session (51 right after the switch)
+[PASS] persist              after restart -> name=ACCEPT_{date}_{time} rate=44100 theme=kammer onTop=true log=debug
+[PASS] icon-apply           custom icon stored by copy: png=true ico=true (43714 bytes)
+[PASS] icon-fallback-live   custom.png deleted -> icon.current() returned bundled default (custom=false), WARNING logged
+[PASS] icon-fallback-boot   custom icon set but file missing at launch -> bundled icon shown (preview 64px), WARNING: yes
+[PASS] logs                 this run: {"start":true,"config":true,"splash":true,"ready":true,"settingChange":true,"debugLines":true}; caller field broken on 0 lines; sessions 093f54 + ed593b, 478 lines; phase-1 checks carried: 15
+[PASS] error                event=error:folder_unwritable; overlay=ovErrGeneric; visible text="Can't save to …\System32\TAPE-accept-test Windows won't let TAPE write there. Choose another folder in Settings, then press Record again. OK Show details"; leaks machinery=false; cause in log=true
+[PASS] layout               idle, settings, scrolled icon row, error + details: nothing past the right edge, titlebar stays at top
+[PASS] resize               canvas 573x379 -> maximized 3347x1207 -> restored 573x379 (wrap right 624/640, bottom 460/564)
+
+MANUAL (not automatable): window snap / drag-to-edge / double-click maximize / multi-monitor DPI
+Screens: proof\accept\*.png
+RESULT: PASS

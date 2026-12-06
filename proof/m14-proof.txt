@@ -1,0 +1,29 @@
+M14 proof — 2026-12-04T01:10:55.419Z — node v22.22.0 electron 38.8.6
+PASS  A · tracker glide + vibrato: 110→220 Hz over 3 s, ±30 c vibrato 5.5 Hz, truth = mean over the 21 ms window: 480 hops, 100.0 % within ±10 cents, median |err| 0.85 c, p90 2.7 c, octave errors 0; voiced hops missed 0; 104 ms for 3 s
+PASS  A · tracker gap = unvoiced: 300 ms silent gap: 0 hops whose whole window is in the gap reported voiced
+PASS  A · tracker weak fundamental: 150 Hz with 2nd harmonic 12 dB above the fundamental: 374/375 voiced, 0 off by > 50 c (octave errors)
+PASS  A · tracker deterministic: same samples twice -> identical f0 arrays
+PASS  B · Monotone A2 (synth glide + vibrato): in 110→220 Hz, out held at A2 110 Hz: 482 hops, 100.0 % within ±10 cents, median |err| 0.42 c, p90 1.0 c, octave errors 0
+PASS  B · Hard tune A minor (synth): curve targets all on A-minor notes: true; output vs target (hops ≥ 20 ms from a note change, 83 excluded): 399 hops, 100.0 % within ±10 cents, median |err| 0.45 c, p90 1.1 c, octave errors 0
+PASS  B · Strength 0 = untouched: Robot pitch on, strength 0 -> output bit-identical to input
+PASS  B · no track = pass-through (R19): Monotone on, track missing: max |out − in| 0.00e+0 (resynthesis only)
+INFO  C · recording TAPE_2026-12-01_1512.wav: 30.56 s, 2 ch, 48000 Hz; tracked in 887 ms
+INFO  C · track: 2853/5730 hops voiced, 3 silent, unvoiced 50 % of non-silent (warning line 25 %); f0 p5 87.6 / median 204.4 / p95 308.8 Hz
+INFO  C · adjacent voiced hops jumping > 1 semitone: 0 (Viterbi caps a step at ±1 st; these are candidate snaps)
+INFO  C · tracker vs independent measurer on the input: 1822 hops, 63.9 % within ±10 cents, median |err| 6.48 c, p90 30.1 c, octave errors 0
+PASS  C · Monotone A2 (default): 1821 hops, 94.9 % within ±10 cents, median |err| 1.35 c, p90 5.9 c, octave errors 0; render 52 ms per audio s
+PASS  C · Monotone 56 (207.7 Hz, nearest the median): 1822 hops, 98.4 % within ±10 cents, median |err| 0.95 c, p90 2.9 c, octave errors 0; render 65 ms per audio s
+PASS  C · KILL GATE (tracker holds a note on Grant's recording): pass line ≥ 90 % of steady voiced hops within ±10 c AND median ≤ 5 c, at A2 and at the median note
+PASS  D · Formant only == M13 engine: Formant +3 st, Robot pitch off: new voice.mjs vs the M13 original, bit-identical
+PASS  D · deterministic: Hard tune + Formant −2, same input twice -> identical
+PASS  D · block-split independent: blocks 128 vs 128/77/1/33/100 -> identical
+PASS  E · track cache: track.js worker == trackPitch direct: true; second get cached (same object true, 476 ms then 0.2 ms)
+PASS  E · export == core: render.worker with the cached track, slice [5 s, 15 s), Monotone A2, 5 ms fades: 480000 frames, latency 4200; WAV data byte-identical to the core rendered here (548 ms)
+PASS  F · Follow voice tracks the voice (synth): vocoder 16 saw, mix 100, carrier on the voice 110→220 Hz + vibrato, measured on the output: 482 hops, 100.0 % within ±10 cents, median |err| 1.86 c, p90 4.1 c, octave errors 0
+PASS  F · Follow voice after Robot pitch (Monotone A2): carrier = Robot pitch output (held A2): 482 hops, 100.0 % within ±10 cents, median |err| 0.03 c, p90 0.1 c, octave errors 0
+PASS  F · Follow voice, no track = set note: follow on without a track renders bit-identical to Fixed note (D2)
+PASS  F · Follow voice block-split independent: blocks of 128 vs 37/128/5/64 -> identical output
+PASS  F · Follow voice deterministic: same chain twice -> identical
+PASS  F · late track (R19), Robot pitch Monotone A2: setTrack at output frame 48000: before == pass-through true; from +150 ms on: 274 hops, 100.0 % within ±10 cents, median |err| 0.41 c, p90 1.0 c, octave errors 0
+PASS  F · late track (R19), Follow voice: setTrack at output frame 48000: before == pass-through true; from +150 ms on: 274 hops, 100.0 % within ±10 cents, median |err| 1.88 c, p90 4.4 c, octave errors 0
+RESULT PASS 23/23

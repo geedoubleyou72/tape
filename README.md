@@ -78,4 +78,3 @@ Personal project. This repository is private.
 
 - Version 1.0.0 shipped on 2026-11-18. Later voice effects work (M13 and M14) is newer than the version in `package.json`, and `STATE.md` says M14 step 2 was verified in a VM but not yet run on Windows.
 - Browser audio only. There is no system-wide or microphone recording.
-- `tools/` contains a few stray `.fuse_hidden*` files that can be deleted.
